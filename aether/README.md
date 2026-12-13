@@ -5,7 +5,7 @@
 ## 运行
 
 直接打开 `index.html`，或使用任意静态文件服务器运行本目录。无需安装依赖或构建。
-https://luckyjacky-cyber.github.io/AI-page/aether/?v=4#
+https://luckyjacky-cyber.github.io/AI-page/aether/?v=6
 
 ## 操作
 
@@ -30,3 +30,10 @@ https://luckyjacky-cyber.github.io/AI-page/aether/?v=4#
 - 星舰图鉴：远汐号、守望号、游隼号的外观、设定参数与舰体说明。
 - 桌面右侧导航、手机底部导航，支持自然滚动、沉浸模式及暂停动态。
 - 新增图片：ark.png、sentinel.png、swift.png。所有人物、舰船、参数与故事均为虚构。
+
+## 回声星图 · 第十七秒
+
+进入 [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=6#echo)，按任意顺序接收三艘星舰的信号，解锁潮汐湾。选择一秒钟的回信，阅读两种结局。可随时重听或重新探索。
+
+- `echo.js` 负责进度、分支叙事和信号音，`echo.css` 负责星图与结局场景，`shore.png` 为潮汐湾插画。
+- 点击试听才会播放合成音。探索进度和结局保存在当前浏览器的本地存储中，禁用存储时仅在本次页面停留期间有效。

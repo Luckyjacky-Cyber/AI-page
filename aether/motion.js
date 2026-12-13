@@ -15,7 +15,7 @@
   let width = 0, height = 0, stars = [];
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const animations = new Set();
-  const palettes = ['184,231,250', '209,190,255', '255,220,176', '191,198,244', '174,217,240'];
+  const palettes = ['184,231,250', '209,190,255', '255,220,176', '191,198,244', '174,217,240','168,232,231'];
   let chapter = Number(document.body.dataset.chapter || 0);
   const running = () => !paused && !reduced.matches && !document.hidden;
 

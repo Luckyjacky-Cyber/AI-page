@@ -85,8 +85,8 @@
     section=index;document.body.dataset.section=index;document.body.dataset.chapter=index===0?chapter:index+2;
     panels.forEach((panel,i)=>panel.classList.toggle('is-current',i===index));
     rail.forEach((link,i)=>{ if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current'); });
-    text('#scene-number','0'+(index+1));$('#meter-fill').style.width=((index+1)/3*100)+'%';
-    text('#sector',index===0?chapters[chapter].sector:index===1?'AR':'FL');
+    text('#scene-number','0'+(index+1));$('#meter-fill').style.width=((index+1)/panels.length*100)+'%';
+    text('#sector',index===0?chapters[chapter].sector:['','AR','FL','17'][index]);
   }
   let scrollFrame=0;
   function syncSection() {
@@ -100,7 +100,7 @@
   addEventListener('scroll',scheduleSection,{passive:true});addEventListener('resize',scheduleSection,{passive:true});addEventListener('load',scheduleSection);
   bindTabs(chapterTabs,selectChapter);bindTabs(logTabs,selectLog);bindTabs(shipTabs,selectShip);
   $('#journey').addEventListener('click',()=>selectChapter((chapter+1)%3));
-  $('#read-current-log').addEventListener('click',()=>{selectLog(chapter);location.hash='archive';});
+  $('#read-current-log').addEventListener('click',()=>{selectLog(chapter);$('#archive').scrollIntoView(); history.replaceState(null,'','#archive');});
   $('#next-log').addEventListener('click',()=>selectLog((log+1)%3));
   $('#decode').addEventListener('click',()=>{
     const open=$('#signal-message').hidden;
