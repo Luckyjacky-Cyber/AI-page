@@ -23,9 +23,9 @@
     ]}
   ];
   const ships = [
-    {name:'远汐号',latin:'THE LONG TIDE',class:'AE—01 / 远征巡洋舰',description:'舰队的灯塔与归处。分段装甲下，藏着生态舱、观测甲板，以及全体船员共同守护的地球种子库。',length:'860',crew:'240',role:'深空远征',view:'舰艏左舷 / 三分之四视角',detail:'分段式装甲与双列引擎',body:'舰艏的观测阵列收集航线数据；中段的独立隔舱隔离冲击；舰尾的双列聚变引擎为长距离巡航提供推力。'},
-    {name:'守望号',latin:'THE SENTINEL',class:'AE—07 / 装甲护航舰',description:'永远航行在舰队最外侧。楔形舰艏与厚重装甲迎向碎石和辐射，为身后的同伴留下一条安静的航路。',length:'420',crew:'96',role:'航路护卫',view:'分叉舰艏 / 前侧视角',detail:'双叉舰艏与多层装甲',body:'分叉式舰艏容纳双套独立传感器，中央留出碎片偏导通道。叠层装甲保护居住核心，侧向姿态喷口让厚重舰身也能精确转向。'},
-    {name:'游隼号',latin:'THE PEREGRINE',class:'AE—12 / 高速侦察舰',description:'最先看见远方，也最晚离开黑暗。轻量陶瓷舰体与后掠翼面，让它成为穿越未知航域的第一道微光。',length:'138',crew:'18',role:'先遣侦察',view:'后掠翼面 / 舰尾侧视角',detail:'轻量舰体与矢量推进',body:'细长舰体降低航行正面的尘埃碰撞风险；后掠结构容纳折叠探测阵列，尾部矢量推进器负责快速变轨。它携带的不是更多装甲，而是更早返回的消息。'}
+    {name:'远汐号',latin:'THE LONG TIDE',class:'AE—01 / 远征巡洋舰',description:'舰队的灯塔与归处。分段装甲下，藏着生态舱、观测甲板，以及全体船员共同守护的地球种子库。',length:'860',crew:'240',role:'深空远征',view:'环形生态舱 / 双列引擎'},
+    {name:'守望号',latin:'THE SENTINEL',class:'AE—07 / 装甲护航舰',description:'永远航行在舰队最外侧。楔形舰艏与厚重装甲迎向碎石和辐射，为身后的同伴留下一条安静的航路。',length:'420',crew:'96',role:'航路护卫',view:'双叉舰艏 / 叠层装甲'},
+    {name:'游隼号',latin:'THE PEREGRINE',class:'AE—12 / 高速侦察舰',description:'最先看见远方，也最晚离开黑暗。轻量陶瓷舰体与后掠翼面，让它成为穿越未知航域的第一道微光。',length:'138',crew:'18',role:'先遣侦察',view:'弧形后掠翼 / 双联推进'}
   ];
   const panels = [...document.querySelectorAll('.scene-panel')];
   const rail = [...document.querySelectorAll('.scene-nav a:not(.return-link)')];
@@ -46,7 +46,7 @@
         if (event.key === 'ArrowLeft') next = (i+tabs.length-1)%tabs.length;
         if (event.key === 'Home') next = 0;
         if (event.key === 'End') next = tabs.length-1;
-        if (next !== undefined) {event.preventDefault();select(next);tabs[next].focus();}
+        if (next !== undefined) {event.preventDefault();select(next);tabs[next].focus({preventScroll:tabs===shipTabs});}
       });
     });
   }
@@ -74,11 +74,14 @@
   }
   function selectShip(index) {
     const ship=ships[index]; document.body.dataset.ship=index;
-    for(const [key,selector] of [['name','#ship-name'],['latin','#ship-latin'],['class','#ship-class'],['description','#ship-description'],['length','#ship-length'],['crew','#ship-crew'],['role','#ship-role'],['view','#ship-view'],['detail','#detail-title'],['body','#detail-body']]) text(selector,ship[key]);
+    for(const [key,selector] of [['name','#ship-name'],['latin','#ship-latin'],['class','#ship-class'],['description','#ship-description'],['length','#ship-length'],['crew','#ship-crew'],['role','#ship-role'],['view','#ship-view']]) text(selector,ship[key]);
     text('#ship-study','EXTERIOR STUDY · 0'+(index+1));
     $('#ship-panel').setAttribute('aria-labelledby','ship-tab-'+index);
-    $('#ship-detail').hidden=true;$('#inspect-ship').setAttribute('aria-expanded','false');text('#inspect-ship','查看舰体细节');
     setTabs(shipTabs,index);
+    const gallery=$('#fleet');
+    if(section===2 && Math.abs(gallery.getBoundingClientRect().top)>8){
+      gallery.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
   function setSection(index) {
     if (section === index && document.body.dataset.section !== undefined) return;
@@ -106,10 +109,7 @@
     const open=$('#signal-message').hidden;
     $('#signal-message').hidden=!open;$('#decode').setAttribute('aria-expanded',String(open));text('#decode',open?'收起译文':'解码信号');
   });
-  $('#inspect-ship').addEventListener('click',()=>{
-    const open=$('#ship-detail').hidden;
-    $('#ship-detail').hidden=!open;$('#inspect-ship').setAttribute('aria-expanded',String(open));text('#inspect-ship',open?'收起舰体细节':'查看舰体细节');
-  });
+  selectShip(0);
   function immersive(on){document.body.classList.toggle('immersive',on);$('#mode').setAttribute('aria-pressed',String(on));text('#mode',on?'退出沉浸':'沉浸模式');}
   $('#mode').addEventListener('click',()=>immersive(!document.body.classList.contains('immersive')));
   document.addEventListener('keydown',event=>{if(event.key==='Escape')immersive(false);});

@@ -1,0 +1,116 @@
+/* Fleet scenes use a local coordinate system so hull lights stay aligned. */
+body[data-ship="0"]{--jet:109,203,255;--tint:#bfeaff}
+body[data-ship="1"]{--jet:255,140,50;--tint:#ffd49d}
+body[data-ship="2"]{--jet:190,111,255;--tint:#dfc3ff}
+.fleet-scene .scene-art{opacity:.45;filter:saturate(.65)}
+body[data-chapter="4"] .shade{background:linear-gradient(90deg,#020914ee,#030a1599 30%,#040b1630 67%,#040810b8),linear-gradient(0deg,#040910ee,transparent 60%)}
+.fleet-panel{isolation:auto;overflow-anchor:none;overflow:clip;--accent:var(--tint);padding-bottom:32px;min-height:max(100svh,745px)}
+.hangar{display:grid;grid-template-columns:min(31vw,390px) 1fr;position:relative;align-items:center;flex:1;padding:36px 0;isolation:auto}
+#flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.vessel{grid-area:1/2;position:relative;aspect-ratio:2;width:103%;pointer-events:none;justify-self:center;mix-blend-mode:screen}
+.craft{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .48s,visibility .48s;animation:sail 9s ease-in-out infinite alternate}
+.craft img{width:100%;height:100%;display:block}
+body[data-ship="0"] [data-vessel="0"],body[data-ship="1"] [data-vessel="1"],body[data-ship="2"] [data-vessel="2"]{visibility:visible}
+.craft[data-vessel="1"]{animation-duration:14s;--jet:255,140,50}
+.craft[data-vessel="2"]{animation-duration:6s;--jet:190,111,255}
+.craft[data-vessel="0"]{--jet:109,203,255}
+@keyframes sail{from{transform:translate(0,2%)}to{transform:translate(-1%,-2%)}}
+.jet,.light{position:absolute;display:block;left:var(--x);top:var(--y);animation-delay:var(--lag)}
+.jet{width:18%;height:12%;transform:translate(-20%,-50%) rotate(-19deg);transform-origin:20% 50%;background:radial-gradient(ellipse at 20% 50%,#fff 1%,rgba(var(--jet),.87) 8%,rgba(var(--jet),.32) 24%,transparent 60%);animation:thrust 1.7s ease-in-out var(--lag) infinite alternate}
+.jet:after{content:"";position:absolute;left:20%;width:105%;top:30%;height:40%;background:linear-gradient(90deg,#fff,rgba(var(--jet),.65) 20%,transparent 95%);clip-path:polygon(0 8%,100% 44%,100% 60%,0 92%);filter:blur(2px);transform-origin:left;animation:exhaust 1.2s ease-in-out var(--lag) infinite alternate}
+.light{width:clamp(2px,.22vw,4px);aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 4px 1px white,0 0 10px 3px rgb(var(--jet)),0 0 22px 5px rgba(var(--jet),.55);animation:pilot 4s linear var(--lag) infinite}
+@keyframes pilot{0%,30%,50%,60%,100%{opacity:.08}40%{opacity:1}55%{opacity:.72}}
+@keyframes thrust{from{opacity:.68}to{opacity:1}}
+@keyframes exhaust{from{transform:scaleX(.45);opacity:.45}to{transform:scaleX(.82);opacity:.84}}
+#fleet.jumping .jet{animation:none;filter:brightness(1.6)}
+#fleet.jumping .jet:after{animation:surge 3.8s ease-in-out forwards}
+@keyframes surge{0%,100%{transform:scaleX(.5)}30%,72%{transform:scale(2.8,1.5)}}
+#fleet:not(.is-current) .craft,#fleet:not(.is-current) .craft *,#fleet:not(.is-current) .jet:after{animation-play-state:paused}
+.hangar .ship-copy{grid-area:1/1;z-index:1;padding:0 12% 0 0;max-width:none;margin:0}
+.ship-copy .chapter,.ship-copy .latin-name,.ship-caption{color:var(--tint)}
+.ship-copy .intro{color:#c1d3df;margin-bottom:20px;line-height:1.85}
+.ship-copy h2{font-size:clamp(42px,4.5vw,70px)}
+.ship-specs{justify-content:space-between;gap:8px;margin:21px 0 27px;padding-top:16px}
+.ship-actions{display:flex;align-items:center;gap:20px}
+#jump{gap:10px;padding:12px 19px;background:var(--tint);border-color:transparent;min-width:132px}
+#jump:hover{background:white}
+#jump:disabled{cursor:default}
+#fleet .ship-caption{right:4%;bottom:7%;text-align:right}
+#fleet .ship-caption small{color:#9fb6c9}
+.fleet-bottom{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 25px}
+.fleet-bottom .echo-link,.fleet-bottom .fiction-note{margin:0}
+.fiction-note{grid-column:1/-1}
+.ship-tabs{max-width:none;background:#050d17b8}
+.ship-tabs button{gap:14px;padding:14px 8%;justify-content:center;white-space:nowrap}
+.ship-tabs button>span:first-of-type{display:none}
+.ship-tabs img{width:45%;max-width:132px;height:auto;mix-blend-mode:screen;opacity:.85;transition:opacity .3s}
+.ship-tabs button:hover img,.ship-tabs button[aria-selected=true] img{opacity:1}
+.ship-tabs button[aria-selected=true]{background:linear-gradient(120deg,rgba(var(--jet),.16),transparent);color:var(--tint)}
+.ship-tabs small{color:#a1b4c5}
+body.immersive .fleet-panel .hangar{opacity:1;visibility:visible}
+body.immersive .hangar :is(.ship-copy,.ship-caption){visibility:hidden}
+body.immersive .hangar .vessel{grid-column:1/-1;width:min(100%,120svh);justify-self:center}
+@media(min-width:851px){body.immersive .hangar .vessel{position:absolute;inset:auto;max-width:120svh}}
+body.immersive .fleet-panel #flight{opacity:1;visibility:visible}
+#study{width:min(1070px,94vw);padding:0;background:#050a10;border-color:#91abb14d;max-height:92dvh}
+#study[open]{display:grid;grid-template-columns:57% 43%}
+#study .close{z-index:2;width:38px;height:38px;border-radius:50%;background:#09131dee}
+.study-photo{overflow:hidden;position:relative;min-height:390px;background:black}
+.study-photo img{position:absolute;width:200%;height:auto;max-width:none;left:50%;top:50%;transform:translate(var(--cx),var(--cy));transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.study-photo i{position:absolute;inset:12px;border:1px solid #cee9fe20;background:radial-gradient(transparent 52%,#050a10b0)}
+.study-info{padding:64px 9% 42px;align-self:center}
+#study-name{color:var(--tint);font-size:13px}
+#detail-title{font-size:clamp(25px,2.3vw,36px);margin-bottom:15px}
+#detail-body{min-height:8em;font-size:15px;color:#bdcdd7}
+.sights{display:flex;gap:16px;justify-content:space-between}
+.sights button{padding:12px 0;background:none;border:0;border-bottom:1px solid #537583;color:#adbfcd;font-size:14px;white-space:nowrap}
+.sights button[aria-pressed=true]{border-color:var(--tint);color:var(--tint)}
+.fleet-panel .ship-tabs img{mask-image:radial-gradient(ellipse,#000 58%,transparent 76%)}
+body.motion-paused :is(.craft,.study-photo img){transition:none}
+@media(min-width:851px) and (max-width:1300px){
+.fleet-panel{padding-right:182px}
+.hangar{grid-template-columns:max(30vw,267px) 1fr}
+.hangar .ship-copy{padding-right:8%}.ship-actions{gap:14px}.ship-actions button{font-size:13px}
+.ship-tabs button{padding:15px 6%;font-size:14px;gap:8px}
+.fleet-bottom{gap:14px}
+#jump{min-width:116px;padding-inline:10px}
+}
+@media(min-width:851px) and (max-height:800px){
+.fleet-panel{padding-top:117px;min-height:max(100svh,680px);padding-bottom:22px}
+.hangar{padding:22px 0}
+.ship-copy .chapter,.ship-copy h2{margin-bottom:14px}
+.ship-copy .latin-name{margin-top:8px}
+.ship-specs{margin:14px 0 20px;padding-top:12px}
+.ship-copy .intro{margin-bottom:14px}
+.vessel{max-width:106svh}
+}
+@media(max-width:850px){
+.fleet-panel{min-height:100svh;padding:109px 6% 103px;overflow:hidden}
+.hangar{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;padding:16px 0 20px}
+.vessel,body.immersive .hangar .vessel{width:min(98%,58svh);align-self:center}
+body.immersive .hangar .vessel{position:absolute;top:35%;width:100%}
+.hangar .ship-copy{padding:0}
+.ship-copy h2{font-size:36px;display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.ship-copy .latin-name{font-size:10px;letter-spacing:2px;margin:0}
+.ship-copy .chapter{margin-bottom:6px}
+.ship-copy .intro{margin-bottom:12px;line-height:1.75}
+.ship-specs{justify-content:flex-start;gap:10%;margin:12px 0 16px;padding-top:12px}
+.ship-specs dt{margin-bottom:4px}
+.ship-specs dd{font-size:20px}
+.ship-caption{display:none}
+.fleet-bottom{display:flex;flex-direction:column;align-items:start;gap:10px}
+.ship-tabs{width:100%}
+.ship-tabs button{display:flex;scroll-margin-bottom:86px;flex-direction:column;gap:3px;padding:9px 2px;text-align:center;font-size:14px}
+.ship-tabs img{width:70%;max-width:86px}
+.ship-tabs small{display:none}
+#study[open]{display:block}
+.study-photo{min-height:0;aspect-ratio:2}
+.study-info{padding:24px 7% 28px}
+#detail-body{min-height:0}
+#study-name{margin-bottom:8px}
+#study .close{top:10px;right:10px}
+.sights{gap:10px}
+}
+.fleet-panel .ship-actions button{scroll-margin-bottom:90px}
+@media(max-width:400px){.ship-copy h2{font-size:31px}.ship-actions{gap:14px}.ship-actions button{font-size:13px}}
+
