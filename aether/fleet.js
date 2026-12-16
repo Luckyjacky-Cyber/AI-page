@@ -4,7 +4,8 @@
   // Coordinates in the 1774 × 887 artwork. Engines and position lights share the hull transform.
   const fleet = [
     {
-      jets:[[1638,130],[1697,113],[1664,240],[1718,215]],
+      // The two rows have slightly different projected axes in the artwork.
+      jets:[[1640,130,-12],[1698,113,-12],[1666,240,-16],[1719,216,-16]],
       lights:[[738,280],[1087,87],[427,521],[1612,69],[1212,542]],
       stops:[
         [545,486,'观测甲板','最后一扇舷窗','白色舰艏下方，四层观测甲板像潮线一样向后退去。启航那天，沈遥一直站在最下层。直到地球小得能被一粒种子遮住，她才离开。'],
@@ -33,12 +34,17 @@
   ];
   const ships = [...panel.querySelectorAll('.craft')];
   const selected = () => Number(document.body.dataset.ship);
+  // Both star layers follow the mean exhaust direction in screen coordinates.
+  const angles=fleet[0].jets.map(jet=>jet[2]);
+  const tideSlope=Math.tan(-angles.reduce((a,b)=>a+b,0)/angles.length*Math.PI/180);
+  document.body.dataset.tideSlope=tideSlope;
   ships.forEach((ship,i)=>{
     for (const kind of ['jets','lights']) {
-      fleet[i][kind].forEach(([x,y],k)=>{
+      fleet[i][kind].forEach(([x,y,angle],k)=>{
         const node=document.createElement('i');
         node.className=kind==='jets'?'jet':'light';
         node.style.cssText='--x:'+x/17.74+'%;--y:'+y/8.87+'%;--lag:-'+k*.79+'s';
+        if(angle!==undefined)node.style.setProperty('--bearing',angle+'deg');
         ship.append(node);
       });
     }
@@ -89,6 +95,7 @@
     if(t>=1){reset();return;}
     const power=Math.sin(Math.PI*t)**2;
     const travel=(t-Math.sin(2*Math.PI*t)/(2*Math.PI))*2.8*width;
+    const slope=selected()===0?tideSlope:.35;
     ctx.clearRect(0,0,width,height);
     const field=ctx.createRadialGradient(width*.65,height*.48,0,width*.65,height*.48,width*.62);
     field.addColorStop(0,'rgba('+color+','+power*.26+')');
@@ -96,11 +103,11 @@
     ctx.fillStyle=field;ctx.fillRect(0,0,width,height);
     for(const [a,b,z] of stars){
       const x=(a*width*1.4+travel*z)%(width*1.4)-width*.2;
-      const y=((b*height-travel*z*.35)%(height*1.2)+height*1.2)%(height*1.2)-height*.1;
+      const y=((b*height-travel*z*slope)%(height*1.2)+height*1.2)%(height*1.2)-height*.1;
       const length=width*.18*z*z*power;
       ctx.strokeStyle='rgba('+color+','+power*z*.8+')';
       ctx.lineWidth=.35+z*1.1;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-length,y+length*.35);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-length,y+length*slope);ctx.stroke();
     }
     frame=requestAnimationFrame(fly);
   }

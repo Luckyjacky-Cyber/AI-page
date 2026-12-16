@@ -44,9 +44,14 @@
     document.body.style.setProperty('--drift-y', `${pointer.y * 9}px`);
     if (ctx) {
       ctx.clearRect(0, 0, width, height);
+      const tide = chapter === 4 && document.body.dataset.ship === '0';
+      const direction = tide ? 1 : -1;
+      const slope = tide ? Number(document.body.dataset.tideSlope || .25) : .2;
       for (const star of stars) {
         const speed = (5 + burst * 85) * star.z;
-        star.x -= dt * speed; star.y += dt * speed * .2;
+        star.x += direction * dt * speed; star.y -= direction * dt * speed * slope;
+        if (star.x > width + 20) { star.x = -20; star.y = Math.random() * height; }
+        if (star.y < -20) star.y = height + 20;
         if (star.x < -20) { star.x = width + 20; star.y = Math.random() * height; }
         if (star.y > height + 20) star.y = -20;
         const x = star.x - pointer.x * star.z * 10;
@@ -57,7 +62,8 @@
         if (burst > .1) {
           ctx.strokeStyle = `rgba(${palettes[chapter]},${alpha * burst * .45})`;
           ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(x, y);
-          ctx.lineTo(x + burst * star.z * 30, y - burst * star.z * 6); ctx.stroke();
+          const trail = direction * burst * star.z * 30;
+          ctx.lineTo(x - trail, y + trail * slope); ctx.stroke();
         }
       }
     }
