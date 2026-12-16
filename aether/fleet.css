@@ -18,8 +18,20 @@ body[data-ship="0"] [data-vessel="0"],body[data-ship="1"] [data-vessel="1"],body
 .jet,.light{position:absolute;display:block;left:var(--x);top:var(--y);animation-delay:var(--lag)}
 .jet{width:18%;height:12%;transform:translate(-20%,-50%) rotate(var(--bearing,-19deg));transform-origin:20% 50%;background:radial-gradient(ellipse at 20% 50%,#fff 1%,rgba(var(--jet),.87) 8%,rgba(var(--jet),.32) 24%,transparent 60%);animation:thrust 1.7s ease-in-out var(--lag) infinite alternate}
 .jet:after{content:"";position:absolute;left:20%;width:105%;top:30%;height:40%;background:linear-gradient(90deg,#fff,rgba(var(--jet),.65) 20%,transparent 95%);clip-path:polygon(0 8%,100% 44%,100% 60%,0 92%);filter:blur(2px);transform-origin:left;animation:exhaust 1.2s ease-in-out var(--lag) infinite alternate}
-.craft[data-vessel="0"] .jet{width:14%;height:8%;background:radial-gradient(ellipse 10% 48% at 20% 50%,#fff,rgba(var(--jet),.62) 42%,transparent)}
-.craft[data-vessel="0"] .jet:after{top:32%;height:36%;background:linear-gradient(90deg,white,rgba(var(--jet),.83) 16%,rgba(var(--jet),.26) 56%,transparent 98%);clip-path:polygon(0 0,100% 44%,100% 56%,0 100%);filter:blur(.65px)}
+/* In this view the engine lips occlude the exhaust cores. Clip the glow to the aft side. */
+.craft[data-vessel="0"] .jet{
+  width:15%;height:6%;background:none;
+  clip-path:polygon(18% 0,20% 37%,20% 63%,18% 100%,330% 100%,330% 0);
+}
+.craft[data-vessel="0"] .jet:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 46% 50% at 20% 50%,#c5f6ffbb,rgba(var(--jet),.38) 38%,transparent);
+}
+.craft[data-vessel="0"] .jet:after{
+  top:21%;height:58%;
+  background:linear-gradient(90deg,#dcfbff,rgba(var(--jet),.87) 20%,rgba(79,156,255,.32) 54%,transparent 97%);
+  clip-path:polygon(0 0,100% 46%,100% 54%,0 100%);filter:blur(.7px);
+}
 .light{width:clamp(2px,.22vw,4px);aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 4px 1px white,0 0 10px 3px rgb(var(--jet)),0 0 22px 5px rgba(var(--jet),.55);animation:pilot 4s linear var(--lag) infinite}
 @keyframes pilot{0%,30%,50%,60%,100%{opacity:.08}40%{opacity:1}55%{opacity:.72}}
 @keyframes thrust{from{opacity:.68}to{opacity:1}}
