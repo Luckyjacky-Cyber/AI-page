@@ -5,20 +5,22 @@
 ## 运行
 
 直接打开 `index.html`，或使用任意静态文件服务器运行本目录。无需安装依赖或构建。
-https://luckyjacky-cyber.github.io/AI-page/aether/?v=7
+[进入 AETHER](https://luckyjacky-cyber.github.io/AI-page/aether/?v=10#explore)
 
 ## 操作
 
 - 点击章节卡片或“开启探索”切换航行日志。
+- 第一章可点击星门内部或「启动星门」，透过门环看见第二章的静默航域。再点一次即可关闭，开启星门不会切换章节。
 - 点击“沉浸模式”隐藏文字，按 Esc 退出。
 - 点击“暂停动态”暂停特效。
-- 遵循系统的“减少动态效果”偏好；后台页面会暂停星尘动画。
+- 网站遵循系统的「减少动态效果」偏好。暂停动态时仍可开关星门，切到后台时动画会暂停。
 
 ## 文件
 
 - `index.html`：页面结构。
 - `style.css`、`app.js`：基础样式和交互。
 - `motion.css`、`motion.js`：动态特效。
+- `gate.css`、`gate.js` 控制门环流光、空间涟漪和门内星云。注意观察每隔十七秒亮起的信标，航行日志 073 里有它的线索。
 - `hero.png`：生成的深空星门视觉素材。
 
 字体通过 Google Fonts 加载；无法联网时使用系统字体。故事、年份和航行记录均为虚构创作。
@@ -33,13 +35,13 @@ https://luckyjacky-cyber.github.io/AI-page/aether/?v=7
 
 ## 回声星图 · 第十七秒
 
-进入 [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=7#echo)，按任意顺序接收三艘星舰的信号，解锁潮汐湾。选择一秒钟的回信，阅读两种结局。可随时重听或重新探索。
+进入 [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=10#echo)，按任意顺序接收三艘星舰的信号，解锁潮汐湾。选择一秒钟的回信，阅读两种结局。可随时重听或重新探索。
 
 - `echo.js` 负责进度、分支叙事和信号音，`echo.css` 负责星图与结局场景，`shore.png` 为潮汐湾插画。
 - 点击试听才会播放合成音。探索进度和结局保存在当前浏览器的本地存储中，禁用存储时仅在本次页面停留期间有效。
 
 ## 星舰图鉴 · 舰体特写
 
-在 [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=7#fleet) 选择远汐号、守望号或游隼号。点击「启动跃迁」触发一次短暂的加速动画，点击「查看舰体细节」可切换每艘船的三个特写，阅读船员的故事。
+在 [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=10#fleet) 选择远汐号、守望号或游隼号。点击「启动跃迁」触发一次短暂的加速动画，点击「查看舰体细节」可切换每艘船的三个特写，阅读船员的故事。
 
 `fleet.css` 和 `fleet.js` 负责舰体布光、跃迁星轨和特写切换。关闭动态时仍可阅读全部特写。
