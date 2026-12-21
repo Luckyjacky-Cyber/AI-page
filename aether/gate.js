@@ -45,11 +45,10 @@
     const y=mix(a.y,b.y,q)+track*mix(a.dy,b.dy,q);
     return [cx+(x-cx)*scale, cy+(y-cy)*scale];
   }
-  function segment(track,start,len,scale=1){
-    const path=new Path2D();
+  function segment(track,start,len,path=new Path2D()){
     const n=Math.max(2,Math.ceil(Math.abs(len)*240));
     for(let k=0;k<=n;k++){
-      const [x,y]=point(start+len*k/n,track,scale);
+      const [x,y]=point(start+len*k/n,track);
       if(k)path.lineTo(x,y);else path.moveTo(x,y);
     }
     if(Math.abs(len)===1)path.closePath();
@@ -58,7 +57,9 @@
   const aperture=segment(0,0,1);
   const rim=segment(.06,0,1);
   const outerRail=segment(.86,0,1);
-  const blue='108,212,255', ice='199,245,255', violet='167,149,255';
+  const silhouette=segment(1.02,0,1);
+  const panels=segment(.015,0,1,segment(.89,0,1));
+  const frost='116,173,191', ice='237,246,247', steel='161,190,201';
   const rgba=(c,a)=>'rgba('+c+','+clamp(a)+')';
   const stroke=(path,width,col,opacity)=>{
     ctx.strokeStyle=rgba(col,opacity);
@@ -69,19 +70,73 @@
     tile.width=tile.height=128;
     const brush=tile.getContext('2d');
     const glow=brush.createRadialGradient(64,64,0,64,64,64);
-    [[0,1],[.08,.83],[.22,.48],[.46,.18],[.72,.055],[1,0]].forEach(([r,a])=>glow.addColorStop(r,rgba(rgb,a)));
+    [[0,1],[.055,.88],[.14,.46],[.33,.15],[.65,.032],[1,0]].forEach(([r,a])=>glow.addColorStop(r,rgba(rgb,a)));
     brush.fillStyle=glow;brush.fillRect(0,0,128,128);
     return tile;
   }
-  const cold=sprite(blue), core=sprite(ice), purple=sprite(violet), warm=sprite('255,211,143');
+  const cold=sprite(frost), core=sprite(ice), silver=sprite(steel);
   function light(x,y,r,power,s=cold,h=r){
     ctx.globalAlpha=clamp(power);ctx.drawImage(s,x-r,y-h,r*2,h*2);ctx.globalAlpha=1;
   }
   function flare(x,y,size,amount,tone=cold){
-    light(x,y,65*size,amount*.6,tone);
-    light(x,y,18*size,amount,tone);
-    light(x,y,114*size,amount*.58,core,1.9*size);
-    light(x,y,5.2*size,amount,core);
+    light(x,y,49*size,amount*.48,tone);
+    light(x,y,17*size,amount*.91,tone);
+    light(x,y,82*size,amount*.66,core,1.28*size);
+    light(x,y,6.2*size,amount,core);
+  }
+  // Cache a cool metal finish in the space between the two rims. Using the
+  // original panel texture keeps the seams dark and the sunlit edges sharp.
+  let alloy;
+  function prepareMetal(){
+    alloy=document.createElement('canvas');
+    alloy.width=720;alloy.height=780;
+    const surface=alloy.getContext('2d');
+    surface.translate(-670,0);
+    surface.clip(silhouette);
+    surface.drawImage(hero,0,0);
+    // Keep the original luminance with a near-neutral graphite chroma.
+    surface.globalCompositeOperation='color';
+    surface.fillStyle='#747d81';
+    surface.fillRect(670,0,720,780);
+    surface.globalCompositeOperation='multiply';
+    const tint=surface.createLinearGradient(830,196,1206,620);
+    tint.addColorStop(0,'#9fa9ad');
+    tint.addColorStop(.34,'#d7dee0');
+    tint.addColorStop(.57,'#d9e1e3');
+    tint.addColorStop(.78,'#929b9f');
+    tint.addColorStop(1,'#f1f6f7');
+    surface.fillStyle=tint;
+    surface.fillRect(670,0,720,780);
+    surface.globalCompositeOperation='screen';
+    surface.globalAlpha=.32;
+    surface.drawImage(hero,0,0);
+    surface.globalAlpha=1;
+    surface.globalCompositeOperation='destination-out';
+    surface.fillStyle='#000';
+    surface.fill(aperture);
+    // Let the original grazing sunlight carry through at the outer silhouette.
+    for(const [width,opacity] of [[32,.24],[18,.37],[9,.54],[4,.78]]){
+      surface.lineWidth=width;
+      surface.strokeStyle=rgba(ice,opacity);
+      surface.stroke(silhouette);
+    }
+  }
+  function metal(surge){
+    if(!alloy)prepareMetal();
+    ctx.save();
+    ctx.drawImage(alloy,670,0);
+    // A narrow grazing reflection moves over opposing bevels, confined to metal.
+    ctx.clip(panels,'evenodd');
+    ctx.globalCompositeOperation='overlay';
+    const offset=152*Math.sin(time*.22)+32*proximity;
+    const gloss=ctx.createLinearGradient(855+offset,596,1175+offset,208);
+    const power=.86+.14*Math.cos(time*.63)+surge*.36;
+    for(const [position,strength] of [[0,0],[.34,0],[.46,.15],[.49,.44],[.5,.78],[.52,.21],[.65,0],[1,0]]){
+      gloss.addColorStop(position,rgba(ice,strength*power));
+    }
+    ctx.fillStyle=gloss;
+    ctx.fillRect(670,0,720,780);
+    ctx.restore();
   }
   // An immutable light pass keeps the joint pattern still while pulses travel.
   const hardware=document.createElement('canvas');
@@ -90,8 +145,8 @@
   lum.translate(-630,5);
   for(let i=0;i<144;i++){
     const a=i/144;
-    lum.strokeStyle=rgba(blue,i%6===0 ? .7 : .23);
-    lum.lineWidth=i%6===0?1.8:1;
+    lum.strokeStyle=rgba(steel,i%6===0 ? .68 : .18);
+    lum.lineWidth=i%6===0?1.6:.85;
     lum.stroke(segment(.13,a,.0038));
     if(i%6===0){
       const [x,y]=point(a,.58),[u,v]=point(a,.64);
@@ -110,6 +165,20 @@
   const paused=()=>body.classList.contains('motion-paused')||reduced.matches;
   const active=()=>body.dataset.chapter==='0';
 
+  // Backlight from the planet rakes the near and far arcs unequally. The
+  // luminous edge stays brightest on the bevel facing the planet.
+  const edgeLight=ctx.createLinearGradient(820,210,1220,610);
+  for(const [position,alpha] of [[0,.8],[.27,1],[.52,.3],[.8,.1],[1,.34]]){
+    edgeLight.addColorStop(position,rgba(ice,alpha));
+  }
+  function lip(path,width,alpha){
+    ctx.strokeStyle=edgeLight;
+    ctx.lineWidth=width;
+    ctx.globalAlpha=clamp(alpha);
+    ctx.stroke(path);
+    ctx.globalAlpha=1;
+  }
+
   // The communications officer's log 073: three short pulses, one long, every 17 s.
   function signal(t){
     const phase=(t+15)%17;
@@ -118,22 +187,22 @@
   }
 
   // A tapered band of light follows the rail in either direction.
-  function runner(turn,track,length,strength,colour=blue){
+  function runner(turn,track,length,strength,colour=frost){
     const tail=point(turn-length,track), head=point(turn,track);
     const band=segment(track,turn-length,length);
     const grad=ctx.createLinearGradient(...tail,...head);
     grad.addColorStop(0,rgba(colour,0));
-    grad.addColorStop(.55,rgba(colour,.35));
-    grad.addColorStop(.9,rgba(colour,.95));
+    grad.addColorStop(.52,rgba(colour,.42));
+    grad.addColorStop(.88,rgba(colour,.96));
     grad.addColorStop(1,rgba(ice,1));
     ctx.strokeStyle=grad;
-    for(const [width,alpha] of [[16,.07],[6,.22],[1.8,.86]]){
+    for(const [width,alpha] of [[8,.055],[3.2,.21],[1.28,.96]]){
       ctx.lineWidth=width;
       ctx.globalAlpha=clamp(strength*alpha);
       ctx.stroke(band);
     }
     ctx.globalAlpha=1;
-    flare(...head,.45+.47*strength,strength,colour===violet?purple:cold);
+    flare(...head,.52+.49*strength,strength,colour===steel?silver:cold);
   }
 
   // Phase differences between the waves make the surface near the lip ripple.
@@ -150,6 +219,25 @@
     return path;
   }
 
+  // Grade only the view through the gate, once. The full second chapter keeps
+  // its original palette. Move this finished layer behind the opening wave.
+  let sky;
+  function prepareSky(){
+    sky=document.createElement('canvas');
+    sky.width=502; sky.height=573;
+    const field=sky.getContext('2d');
+    field.drawImage(destination,778,0,758,865,0,0,sky.width,sky.height);
+    field.globalCompositeOperation='color';
+    field.fillStyle='rgba(93,110,119,.93)';
+    field.fillRect(0,0,sky.width,sky.height);
+    field.globalCompositeOperation='multiply';
+    const falloff=field.createRadialGradient(375,247,14,375,247,385);
+    falloff.addColorStop(0,'#f0f8fa');
+    falloff.addColorStop(.52,'#a4babe');
+    falloff.addColorStop(1,'#586468');
+    field.fillStyle=falloff;
+    field.fillRect(0,0,sky.width,sky.height);
+  }
   function horizon(open,surge){
     ctx.save();
     ctx.clip(aperture);
@@ -161,50 +249,49 @@
       // Give the destination a little motion independent of the foreground.
       const x=762+Math.sin(time*.15)*6, y=117+Math.cos(time*.11)*5;
       if(sceneReady){
-        ctx.globalAlpha=.95;
-        ctx.drawImage(destination,778,0,758,865,x,y,502,573);
-        ctx.globalAlpha=1;
+        if(!sky)prepareSky();
+        ctx.drawImage(sky,x,y);
         ctx.globalCompositeOperation='lighter';
-        flare(x+375,y+247,1,.72+.16*Math.sin(time*1.5),purple);
+        flare(x+375,y+247,1.23,.75+.12*Math.sin(time*1.5),core);
       }else{
-        light(cx,cy,320,.9,purple);
+        light(cx,cy,320,.9,silver);
       }
       ctx.restore();
       ctx.globalCompositeOperation='lighter';
-      stroke(front,19,violet,.26*surge);
-      stroke(front,7,blue,.45*surge);
-      stroke(front,2.4,ice,.95*surge);
+      stroke(front,14,frost,.12*surge);
+      stroke(front,4,steel,.32*surge);
+      stroke(front,1.45,ice,.9*surge);
     }
     ctx.globalCompositeOperation='lighter';
-    const energy=.65+.15*Math.sin(time*1.7)+.27*proximity+.62*surge+.25*open;
+    const energy=.5+.11*Math.sin(time*1.25)+.22*proximity+.65*surge+.21*open;
     // A soft grazing light sits just inside the illuminated rim.
     ctx.save();
     ctx.translate(cx,cy); ctx.rotate(-.893); ctx.scale(313,167);
     const haze=ctx.createRadialGradient(0,0,.45,0,0,1.06);
-    haze.addColorStop(0,rgba(blue,0));
-    haze.addColorStop(.63,rgba(open>.5?violet:blue,energy*.07));
-    haze.addColorStop(.90,rgba(blue,energy*.31));
-    haze.addColorStop(1,rgba(ice,energy*.62));
+    haze.addColorStop(0,rgba(frost,0));
+    haze.addColorStop(.72,rgba(frost,energy*.012));
+    haze.addColorStop(.9,rgba(frost,energy*.094));
+    haze.addColorStop(1,rgba(steel,energy*.25));
     ctx.fillStyle=haze; ctx.fillRect(-1.2,-1.2,2.4,2.4);
     ctx.restore();
     for(let i=0;i<3;i++){
-      const thread=wave(.969-.017*i,.031+.01*i,time*(1.6+.23*i)+i*2);
-      stroke(thread,5,blue,energy*.048);
-      stroke(thread,1.12,i===2?violet:ice,energy*(.43-i*.095));
+      const thread=wave(.98-.014*i,.019+.009*i,time*(1.6+.23*i)+i*2);
+      stroke(thread,3.2,frost,energy*.035);
+      lip(thread,.88,energy*(.42-i*.10));
     }
     for(let i=0;i<2;i++){
       const t=wrap(time*.165+i*.5);
       const opacity=Math.sin(t*Math.PI)**2*energy;
       const ripple=wave(.4+.58*t,.016,time*1.2+t*4);
-      stroke(ripple,8,blue,.039*opacity);
-      stroke(ripple,1.3,blue,.27*opacity);
+      stroke(ripple,5,frost,.024*opacity);
+      stroke(ripple,1.05,steel,.23*opacity);
     }
     for(const star of dust){
       const z=wrap(star.phase+current*star.speed);
       const r=.055+.97*z**1.55;
       const a=star.angle+z*.13+current*.008;
       const [x,y]=point(a,0,r);
-      const brightness=Math.sin(z*Math.PI)*(.32+star.size*.48);
+      const brightness=Math.sin(z*Math.PI)*(.22+star.size*.39)*(.76+.24*open+.65*surge);
       const size=star.size*(.4+.7*z);
       if(surge>.01||open>.01){
         const trail=(.55*open+surge*5)*star.size*z;
@@ -215,7 +302,7 @@
       ctx.fillStyle=rgba(ice,brightness);
       ctx.beginPath();ctx.arc(x,y,size,0,TAU);ctx.fill();
     }
-    light(cx,cy,142,.08+.17*proximity+.55*surge,open>.5?purple:cold);
+    light(cx,cy,142,.024+.087*proximity+.4*surge,cold);
     if(surge>0)flare(cx,cy,.5+1.9*surge,.85*surge,core);
     ctx.restore();
   }
@@ -226,44 +313,44 @@
     ctx.clearRect(500,0,1036,900);
     ctx.save();
     ctx.lineCap='round';
+    metal(surge);
     horizon(open,surge);
     ctx.globalCompositeOperation='lighter';
     ctx.globalAlpha=clamp(power+.2);
     ctx.drawImage(hardware,630,-5);
     ctx.globalAlpha=1;
-    stroke(aperture,27,blue,.075*power);
-    stroke(aperture,10,blue,.17*power);
-    stroke(aperture,3.7,blue,.34*power);
-    stroke(aperture,1.6,ice,.83*power);
-    stroke(rim,1,blue,.45*power);
+    stroke(aperture,12,frost,.039*power);
+    stroke(aperture,3.5,frost,.18*power);
+    lip(aperture,1.16,.98*power);
+    lip(rim,.85,.39*power);
     const reply=signal(time)*(1-.72*surge);
     for(const a of beacons){
       const pulse=.5+.5*Math.cos((a-current*.067)*TAU*3);
       const [x,y]=point(a,.18);
-      light(x,y,17,power*(.32+.6*pulse));
-      light(x,y,3.8,power*(.55+.45*pulse),core);
+      light(x,y,13,power*(.18+.48*pulse));
+      light(x,y,3.6,power*(.42+.48*pulse),core);
       const [u,v]=point(a,.79);
-      light(u,v,9,.5+.21*pulse,warm);
-      light(u,v,2.5,.87,core);
+      light(u,v,11,.41+.18*pulse,cold);
+      light(u,v,3.3,.65,core);
       if(reply>0){
-        light(u,v,32,.65*reply,warm);
-        light(u,v,7,reply,core);
-        light(u,v,43,.52*reply,warm,1.6);
+        light(u,v,35,.77*reply,cold);
+        light(u,v,9,reply,core);
+        light(u,v,48,.68*reply,silver,1.6);
       }
     }
     for(let i=0;i<3;i++){
-      runner(current*.067+.043+i/3,.06,.116,1+.23*surge);
-      runner(.091-current*.043+i/3,.86,-.078,.63+.34*open,i===0?violet:blue);
+      runner(current*.067+.043+i/3,.06,.092,.92+.28*surge+.11*open);
+      runner(.091-current*.043+i/3,.86,-.061,.62+.24*open,steel);
     }
-    if(open>0)runner(.426-current*.101,.012,-.21,open,violet);
+    if(open>0)runner(.426-current*.101,.012,-.14,open*.82,steel);
     if(proximity>.01){
       const [x,y]=point(cursor,.025);
-      light(x,y,113,proximity*.44);
+      light(x,y,90,proximity*.39);
       flare(x,y,.95,proximity*.88);
     }
     if(surge>0){
       const front=segment(1.3*open,0,1);
-      stroke(front,9,blue,.16*surge);
+      stroke(front,9,frost,.16*surge);
       stroke(front,1.6,ice,.57*surge);
     }
     ctx.restore();

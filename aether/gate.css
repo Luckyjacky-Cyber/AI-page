@@ -1,20 +1,27 @@
 /* The canvas and original art share a 1536 × 1024 plane and one camera drift. */
 .gate-stage{position:absolute;inset:0;animation:original-drift 32s ease-in-out infinite alternate}
 .gate-stage .original-gate{position:absolute;inset:0;animation:none;object-position:68% 48%;pointer-events:none}
+.gate-stage img.original-gate{filter:saturate(.64) contrast(1.03) brightness(1.05)}
+body[data-chapter="0"] .scene::after{background:radial-gradient(ellipse at 77% 74%,#81adba12,transparent 32%),radial-gradient(ellipse at 65% 36%,#638a9c0a,transparent 37%)}
+body[data-chapter="0"] .shade{background:linear-gradient(90deg,#04080bee,#070b0d59 42%,transparent 68%,#060a0d63),linear-gradient(0deg,#070a0de0,transparent 38%,#060a0d32)}
+body[data-chapter="0"]{--accent:#d6e8ec}
+body[data-chapter="0"] #journey{background:#dce7e9;border-color:#edf3f4;color:#111b1e}
+body[data-chapter="0"] #journey:hover{background:#f0f7f8}
+body[data-chapter="0"] #explore .actions .echo-link{color:#c4d5d9}
 body:not([data-chapter="0"]) .gate-stage{animation-play-state:paused}
 .world-caption:has(#gate-switch:not([hidden])) :is(.cross,.world-info){display:none}
 #explore.gate-hover{cursor:pointer}
-#gate-switch{position:relative;isolation:isolate;pointer-events:auto;display:inline-flex;align-items:center;gap:11px;color:#c7f5ff;padding:5px 10px 5px 4px;border:0;background:transparent;letter-spacing:.08em;text-align:left;cursor:pointer;text-shadow:0 1px 5px #030811,0 0 14px #01050b}
+#gate-switch{position:relative;isolation:isolate;pointer-events:auto;display:inline-flex;align-items:center;gap:11px;color:#d3e4e7;padding:5px 10px 5px 4px;border:0;background:transparent;letter-spacing:.08em;text-align:left;cursor:pointer;text-shadow:0 1px 5px #030811,0 0 14px #01050b}
 #gate-switch::before{content:"";position:absolute;z-index:-1;inset:-14px -24px;background:radial-gradient(ellipse closest-side,#030a15d9 4%,#030a1594 57%,transparent);pointer-events:none}
-#gate-switch svg{filter:drop-shadow(0 0 6px #7dd6ff88);transition:transform .45s}
+#gate-switch svg{filter:drop-shadow(0 0 3px #bcd6dd5e);transition:transform .45s}
 #gate-switch .dial{transform-origin:center;animation:gate-dial 22s linear infinite}
-#gate-switch .core{animation:gate-signal 3s ease-in-out infinite alternate}
-#gate-switch strong{font-size:14px;letter-spacing:.16em;font-weight:400;color:#edfbff}
-#gate-switch small{font-size:10px;margin-top:5px;color:#b3dbe7;letter-spacing:.09em}
+#gate-switch .core{fill:#f5fafa;stroke:#a4bdc1;animation:gate-signal 3s ease-in-out infinite alternate}
+#gate-switch strong{font-size:14px;letter-spacing:.16em;font-weight:400;color:#f0f5f6}
+#gate-switch small{font-size:10px;margin-top:5px;color:#bdcdd2;letter-spacing:.09em}
 #gate-switch:hover svg,#gate-switch:focus-visible svg{transform:scale(1.12)}
-#gate-switch[data-open="true"]{color:#e1ccff}
+#gate-switch[data-open="true"]{color:#b0d2d7}
 #gate-switch[data-open="true"] .dial{animation-direction:reverse}
-#gate-switch[data-open="true"] small{color:#d6c9f5}
+#gate-switch[data-open="true"] small{color:#ccdddd}
 body.immersive #gate-switch{pointer-events:none}
 body[data-chapter="0"] #explore .chapter-copy :is(h1,p){width:fit-content}
 @keyframes gate-dial{to{transform:rotate(360deg)}}
@@ -30,7 +37,7 @@ body[data-chapter="0"] #explore .chapter-copy :is(h1,p){width:fit-content}
 @media(max-width:520px){
   .gate-stage .original-gate{object-position:70% 50%}
   body.immersive .gate-stage .original-gate{object-position:74% 50%}
-  body[data-chapter="0"] .shade{background:linear-gradient(90deg,rgba(3,9,16,.88),rgba(3,9,16,.55) 55%,rgba(3,9,16,.08) 86%),linear-gradient(0deg,#060b13eb,transparent 48%)}
+  body[data-chapter="0"] .shade{background:linear-gradient(90deg,rgba(5,8,11,.88),rgba(5,8,11,.54) 55%,rgba(5,8,11,.07) 86%),linear-gradient(0deg,#070b0dec,transparent 48%)}
   #explore:has(#chapter-tab-0[aria-selected="true"]) .chapter-copy{min-height:clamp(380px,51svh,474px);padding-bottom:12px}
   #explore:has(#chapter-tab-0[aria-selected="true"]) .world-caption{margin:4px 0 16px}
   #gate-switch{padding-right:0}

@@ -5,7 +5,7 @@
 ## 运行
 
 直接打开 `index.html`，或使用任意静态文件服务器运行本目录。无需安装依赖或构建。
-[进入 AETHER](https://luckyjacky-cyber.github.io/AI-page/aether/?v=10#explore)
+[进入 AETHER](https://luckyjacky-cyber.github.io/AI-page/aether/?v=11#explore)
 
 ## 操作
 
@@ -35,13 +35,13 @@
 
 ## 回声星图 · 第十七秒
 
-进入 [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=10#echo)，按任意顺序接收三艘星舰的信号，解锁潮汐湾。选择一秒钟的回信，阅读两种结局。可随时重听或重新探索。
+进入 [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=11#echo)，按任意顺序接收三艘星舰的信号，解锁潮汐湾。选择一秒钟的回信，阅读两种结局。可随时重听或重新探索。
 
 - `echo.js` 负责进度、分支叙事和信号音，`echo.css` 负责星图与结局场景，`shore.png` 为潮汐湾插画。
 - 点击试听才会播放合成音。探索进度和结局保存在当前浏览器的本地存储中，禁用存储时仅在本次页面停留期间有效。
 
 ## 星舰图鉴 · 舰体特写
 
-在 [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=10#fleet) 选择远汐号、守望号或游隼号。点击「启动跃迁」触发一次短暂的加速动画，点击「查看舰体细节」可切换每艘船的三个特写，阅读船员的故事。
+在 [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=11#fleet) 选择远汐号、守望号或游隼号。点击「启动跃迁」触发一次短暂的加速动画，点击「查看舰体细节」可切换每艘船的三个特写，阅读船员的故事。
 
 `fleet.css` 和 `fleet.js` 负责舰体布光、跃迁星轨和特写切换。关闭动态时仍可阅读全部特写。
