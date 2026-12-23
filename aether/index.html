@@ -6,6 +6,15 @@
 <meta name="description" content="越过星门，阅读远征日志，探索三艘星舰。在回声星图收集三段信号，决定第十七秒要传回过去的声音。在失落文明的遗迹中破译星门建造者的碑文。">
 <meta name="theme-color" content="#070b10">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b10'/%3E%3Cpath d='M7 24 16 6 25 24M11 19h10' fill='none' stroke='%23a9edfa' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+  // The last scene can be a landing page. Start its plate before the other full-size backgrounds.
+  if(location.hash==='#ruins'){
+    const relicPlate=document.createElement('link');
+    relicPlate.rel='preload';relicPlate.as='image';
+    relicPlate.href='ruins.webp';relicPlate.fetchPriority='high';
+    document.head.append(relicPlate);
+  }
+</script>
 <link rel="preload" as="image" href="hero.png">
 <link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="motion.css?v=6">
 <link rel="stylesheet" href="echo.css?v=6">
@@ -172,7 +181,7 @@
 <section id="ruins" class="scene-panel ruin-panel" data-section="4" aria-labelledby="ruin-title">
   <div class="scene-top"><span class="eyebrow">THE LOST CIVILIZATION</span><span>遗迹调查　/　零号环</span></div>
   <div class="ruin-plot" role="group" aria-label="选择要扫描的遗迹">
-    <div class="ruin-frame">
+    <div class="ruin-frame" style="background: #04090c url(data:image/webp;base64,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) center / cover no-repeat">
       <img src="ruins.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="恒星边缘，一道断裂的巨环围绕着黑色石碑。">
       <svg viewBox="0 0 1536 1024" fill="none" aria-hidden="true" class="ruin-lines">
         <defs>
