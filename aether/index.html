@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="echo.css?v=6">
 <link rel="stylesheet" href="fleet.css?v=9">
 <link rel="stylesheet" href="gate.css?v=11">
+<link rel="stylesheet" href="passage.css?v=12">
+<link rel="stylesheet" href="hologram.css?v=12">
+<link rel="stylesheet" href="return.css?v=12">
 </head>
 <body data-chapter="0" data-ship="0">
 <a class="skip-link" href="#explore">跳到航行内容</a>
@@ -47,9 +50,13 @@
 <div class="chapter-copy"><p class="chapter" id="chapter">CHAPTER 01 / THE ARRIVAL</p><h1 id="headline">越过已知<span>边界之外。</span></h1>
 <p class="intro" id="intro">当最后一束地球的光消失在身后，<br>我们开始，重新想象远方。</p>
 <div class="actions"><button class="primary" id="journey">开启探索</button><button class="quiet-button" id="read-current-log">阅读航行记录</button><a class="echo-link" href="#echo">第十七秒 · 星图</a></div>
+<button id="open-record" type="button" aria-haspopup="dialog" hidden>
+  <span class="packet-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span>来自未来的回信</span><small>查收 ↗</small>
+</button>
 <div class="signal-console" id="signal-console" hidden><div class="signal-head"><span>未知窄带信号</span><span>1420 MHz / 接收中</span></div>
 <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="decode" class="quiet-button" aria-expanded="false" aria-controls="signal-message">解码信号</button>
-<div id="signal-message" class="decoded-message" hidden><span>译文 / 片段 03</span><p>“不要追逐最亮的星。<br>请寻找，仍然记得你们的那一颗。”</p><small>发送时间早于舰队启航 126 年。来源：未知。</small><a class="echo-link" href="#echo">在星图追踪来源</a></div></div></div>
+<div id="signal-message" class="decoded-message" hidden><span>译文 / 片段 03</span><p>“不要追逐最亮的星。<br>请寻找，仍然记得你们的那一颗。”</p><small id="signal-origin">发送时间早于舰队启航 126 年。来源：未知。</small><button class="quiet-button" id="trace-record" aria-haspopup="dialog" hidden>查看原始回信</button><a class="echo-link" href="#echo">在星图追踪来源</a></div></div></div>
 <div class="world-caption">
   <span class="cross">＋</span><div class="world-info"><span id="world-name">AE—01 / 轨道之门</span><small id="world-en">THE LAST LIGHT OF HOME</small></div>
   <button id="gate-switch" type="button" hidden>
@@ -60,6 +67,12 @@
       <circle class="core" cx="22" cy="22" r="3.8" fill="currentColor" stroke="none"/>
     </svg>
     <span><strong>启动星门</strong><small>AE—01 / 轨道之门</small></span>
+  </button>
+  <button id="cross-gate" aria-haspopup="dialog" type="button" hidden>
+    <span>穿越星门</span>
+    <svg width="25" height="20" viewBox="0 0 25 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="m2 4 6 6-6 6"/><path d="m9 4 6 6-6 6"/><path d="m16 4 6 6-6 6"/>
+    </svg>
   </button>
 </div>
 <div class="exploration-bottom"><div class="exploration"><div class="section-label">航行日志<small>SELECT A CHAPTER</small></div><div class="chapter-tabs" role="tablist" aria-label="选择探索章节">
@@ -90,7 +103,8 @@
 <p class="chapter" id="ship-class">AE—01 / 远征巡洋舰</p><h2 id="fleet-title"><span id="ship-name">远汐号</span><span class="latin-name" id="ship-latin">THE LONG TIDE</span></h2>
 <p class="intro" id="ship-description">舰队的灯塔与归处。分段装甲下，藏着生态舱、观测甲板，以及全体船员共同守护的地球种子库。</p>
 <dl class="ship-specs"><div><dt>舰体全长</dt><dd><span id="ship-length">860</span> <small>m</small></dd></div><div><dt>定员</dt><dd><span id="ship-crew">240</span> <small>人</small></dd></div><div><dt>核心任务</dt><dd id="ship-role">深空远征</dd></div></dl>
-<div class="ship-actions"><button id="jump" class="primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5l5 5-5 5M8 5l5 5-5 5M14 5l5 5-5 5"/></svg><span>启动跃迁</span></button><button id="inspect-ship" class="quiet-button" aria-haspopup="dialog">查看舰体细节</button></div>
+<div class="ship-actions"><button id="jump" class="primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5l5 5-5 5M8 5l5 5-5 5M14 5l5 5-5 5"/></svg><span>启动跃迁</span></button><button class="holo-launch" id="show-holo" aria-haspopup="dialog" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 7V4h4m10 0h4v3M3 17v3h4m10 0h4v-3M5 9l7-4 7 4v7l-7 4-7-4zm0 0 7 4 7-4m-7 4v7"/></svg>全息档案</button></div>
+<div class="ship-links"><button id="inspect-ship" class="quiet-button" aria-haspopup="dialog">查看舰体细节</button></div>
 </div>
 <div class="ship-caption" aria-hidden="true"><span id="ship-view">环形生态舱 / 双列引擎</span><small id="ship-study">EXTERIOR STUDY · 01</small></div></div>
 <div class="fleet-bottom"><div class="ship-tabs" role="tablist" aria-label="选择星际战舰"><button role="tab" id="ship-tab-0" aria-controls="ship-panel" aria-selected="true" data-ship-choice="0"><img src="ark.png?v=9" alt="" width="88" height="44"><span>01</span><span>远汐号<small>远征巡洋舰</small></span></button><button role="tab" id="ship-tab-1" aria-controls="ship-panel" aria-selected="false" tabindex="-1" data-ship-choice="1"><img src="sentinel.png?v=7" alt="" width="88" height="44"><span>02</span><span>守望号<small>装甲护航舰</small></span></button><button role="tab" id="ship-tab-2" aria-controls="ship-panel" aria-selected="false" tabindex="-1" data-ship-choice="2"><img src="swift.png?v=7" alt="" width="88" height="44"><span>03</span><span>游隼号<small>高速侦察舰</small></span></button></div><a class="echo-link" href="#echo">接收舰队回声</a><p class="fiction-note">舰船、人物与航行参数均为原创科幻设定 · AETHER INITIATIVE</p></div>
@@ -105,7 +119,7 @@
         <p id="echo-source">2186.07.04　林弦的值班记录</p>
         <p id="echo-story">今天清晨，我把那段信号多放了一秒。杂音里，有人轻轻关上了一扇门。<br><br>三艘船分别收到了不同的片段。点亮星图上的三个坐标，听听门后有什么。</p>
       </div>
-      <div class="echo-controls"><button id="receive" class="primary">接收第一段</button><button id="listen" class="quiet-button" hidden>试听信号</button></div>
+      <div class="echo-controls"><button id="receive" class="primary">接收第一段</button><button id="listen" class="quiet-button" hidden>试听信号</button><button id="echo-return" class="quiet-button" hidden>查收星门回信</button></div>
     </div>
     <div class="plot" role="group" aria-label="选择回声坐标">
       <svg aria-hidden="true" viewBox="0 0 500 500" fill="none">
@@ -146,11 +160,75 @@
     <p>只有最后两句译文，在原声里找不到。林弦打开话筒，试着念了一遍。屏幕上的两条线重合了。</p>
     <div id="choice"><p>通道还剩一秒。你想让过去的人听见什么？</p>
     <div class="echo-controls"><button class="primary" data-reply="0">留一声鸟鸣</button><button class="quiet-button" data-reply="1">说“我们在”</button></div></div>
-    <div id="response" hidden><p id="afterword" role="status"></p><button class="quiet-button" id="again">换一个回答</button></div>
+    <div id="response" hidden>
+      <p id="afterword" role="status"></p>
+      <div class="echo-controls"><button id="return-gate" class="primary">返回星门查收回信</button><button class="quiet-button" id="again">换一个回答</button></div>
+    </div>
   </div>
 </dialog>
 </main>
 <div class="scene-meter" aria-hidden="true"><span id="scene-number">01</span><span class="meter-track"><i id="meter-fill"></i></span><span>04</span></div>
+<dialog id="passage" aria-label="穿越星门，前往静默航域">
+  <canvas aria-hidden="true"></canvas>
+  <div class="passage-fade" aria-hidden="true"></div>
+  <div class="blackout" aria-hidden="true"><i></i><span>信号中断</span><small>SIGNAL LOST</small></div>
+  <div class="passage-hud">
+    <div><small>AE — 01 <i></i> AE — 02</small><strong role="status" id="passage-status">锁定航线</strong></div>
+    <button id="skip-passage" type="button" autofocus>跳过动画 <kbd>ESC</kbd></button>
+  </div>
+  <div class="passage-track" aria-hidden="true"><i></i></div>
+</dialog>
+<dialog id="record" aria-labelledby="record-title">
+  <button class="close" aria-label="关闭回信" type="button">×</button>
+  <p class="chapter">AE—01　/　1420 MHz</p>
+  <h2 id="record-title">来自未来的回信</h2>
+  <div class="chronology" aria-label="远汐号于 2186 年发出，地球于 2060 年收到">
+    <div><small>远汐号发出</small>2186.07.04</div>
+    <div class="timeshift"><span>−126 年</span><i></i></div>
+    <div><small>地球接收</small>2060.07.04</div>
+  </div>
+  <figure class="received-packet">
+    <figcaption><span>三短一长　/　每 17 秒</span><span>最后 1 秒</span></figcaption>
+    <svg viewBox="0 0 500 68" preserveAspectRatio="none" aria-hidden="true"><path id="wave-trace"/></svg>
+  </figure>
+  <p id="last-second"></p>
+  <p id="record-story"></p>
+  <div class="record-footer"><span>发信人　<b>你自己</b></span><button type="button" class="quiet-button" id="record-done">回到航程</button></div>
+</dialog>
+<dialog id="hologram" aria-labelledby="holo-title">
+  <div class="holo-heading">
+    <div><p class="chapter">AETHER <i></i> FLEET REGISTRY</p><h2 id="holo-title">星舰全息档案</h2></div>
+    <button type="button" class="close" aria-label="关闭全息档案">×</button>
+  </div>
+  <div class="holo-tools">
+    <div id="holo-list" role="group" aria-label="档案中的星舰"></div>
+    <div id="holo-modes" role="group" aria-label="显示方式">
+      <button type="button" data-lens="scan" aria-pressed="true">全息扫描</button>
+      <button type="button" data-lens="wire" aria-pressed="false">线框模式</button>
+      <button type="button" data-lens="scale" aria-pressed="false">尺寸对比</button>
+    </div>
+  </div>
+  <div class="holo-field">
+    <div id="holo-figure">
+      <div id="holo-model">
+        <img id="holo-hull" alt="">
+        <canvas id="holo-contour" width="1774" height="887" aria-hidden="true"></canvas>
+        <svg id="holo-ribs" viewBox="0 0 1774 887" fill="none" aria-hidden="true"></svg>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div id="holo-parts" role="group" aria-label="舰体系统"></div>
+    </div>
+    <div id="holo-compare" hidden>
+      <div class="scale-head"><span>舰体全长</span><span>0</span><span>200</span><span>400</span><span>600</span><span>800 m</span></div>
+      <div class="scale-ships"></div>
+      <p>按设定全长等比排列　·　点选星舰查看扫描</p>
+    </div>
+  </div>
+  <div class="holo-facts" aria-live="polite" aria-atomic="true">
+    <div><span id="holo-index"></span><h3 id="holo-system"></h3></div>
+    <p id="holo-copy"></p>
+  </div>
+</dialog>
 <dialog id="study" aria-labelledby="study-name">
 <button type="button" class="close" aria-label="返回星舰图鉴">×</button>
 <div class="study-photo"><img alt=""><i></i></div>
@@ -161,8 +239,10 @@
 </div>
 </dialog>
 <dialog id="about"><button class="close" id="story-close" aria-label="关闭介绍">×</button><p class="chapter">THE AETHER INITIATIVE</p><h2>好奇心，<br>是我们的引力。</h2><p>公元 2186 年，三艘星舰离开熟悉的星系，驶向无人抵达的边界。一段来自过去的信号，让这次寻找新家园的旅程，变成了对人类自身的追问。</p><p>这是一个虚构的科幻叙事体验。可以滚动浏览，也可以通过场景索引切换；开启沉浸模式，静静欣赏深空。</p><button class="primary" id="story-go">继续航行</button></dialog>
-<script src="app.js?v=7"></script><script src="motion.js?v=8"></script>
-<script src="echo.js?v=6"></script>
+<script src="app.js?v=12"></script><script src="motion.js?v=8"></script>
+<script src="echo.js?v=12"></script>
 <script src="fleet.js?v=9"></script>
-<script src="gate.js?v=11"></script>
+<script src="gate.js?v=12"></script>
+<script src="passage.js?v=12"></script>
+<script src="hologram.js?v=12"></script>
 </body></html>

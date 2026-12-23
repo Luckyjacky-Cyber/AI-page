@@ -1,0 +1,49 @@
+/* Received only after the last second has been sent. */
+body:not([data-chapter="0"]) #open-record{display:none}
+#open-record{--pulse:0;display:flex;align-items:center;gap:13px;padding:10px 10px 10px 0;border:0;border-top:1px solid #cfdde445;background:linear-gradient(90deg,#040c11a1,transparent);margin-top:19px;color:#e0eef1;letter-spacing:.09em;font-size:13px;text-shadow:0 2px 5px #000}
+#open-record small{font-size:11px;color:#a4c3cd;margin-left:18px}
+#open-record:hover small,#open-record:focus-visible small{color:white}
+.packet-icon{display:flex;gap:3px;padding-inline:3px;align-items:center;height:20px}
+.packet-icon i{display:block;width:2px;height:8px;background:#eaffff;opacity:calc(.68 + .32 * var(--pulse));box-shadow:0 0 calc(2px + 8px * var(--pulse)) #acf1ff;transform:scaleY(calc(1 + var(--pulse) * .35))}
+.packet-icon i:last-child{height:15px}
+#trace-record{display:block;margin:4px 0}
+#response{scroll-margin-bottom:20px}
+#response .primary{scroll-margin-bottom:28px}
+@media(max-width:850px){#response .echo-controls{padding-bottom:3px}}
+#echo-return{white-space:nowrap;color:#b7ecf4}
+#record{width:min(550px,93vw);max-height:92dvh;padding:clamp(26px,4vw,45px);background:linear-gradient(146deg,#12232de0,#071018f5 50%),url(hero.png) 77% 30%/cover;border-color:#8dbac052}
+#record .close{width:42px;height:42px;z-index:1;color:#c9dfe6;line-height:1}
+#record .chapter{margin-bottom:12px;color:#a5c6d0;letter-spacing:.15em}
+#record-title{font-size:clamp(26px,4vw,36px);letter-spacing:.03em;margin-bottom:28px}
+.chronology{display:grid;align-items:end;grid-template-columns:auto 1fr auto;gap:18px;font-size:clamp(15px,3vw,19px);font-variant-numeric:tabular-nums}
+.chronology small{display:block;color:#92aab7;font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+.chronology>:last-child{text-align:right}
+.timeshift{position:relative;bottom:8px;text-align:center;color:#c4e5eb;font-size:12px;letter-spacing:.06em}
+.timeshift i{position:relative;display:block;width:100%;height:1px;margin-top:6px;background:linear-gradient(90deg,#4e8089,#d5f8ff)}
+.timeshift i::after{content:'';position:absolute;right:0;bottom:-2px;width:4px;height:4px;border-right:1px solid;border-top:1px solid;transform:rotate(45deg)}
+.received-packet{margin:26px 0 23px;position:relative;border-block:1px solid #a2c8d631;padding-block:12px 6px}
+.received-packet figcaption{display:flex;justify-content:space-between;color:#a2bfc9;font-size:11px;letter-spacing:.08em;margin-bottom:6px}
+.received-packet svg{display:block;width:100%;height:62px;background:linear-gradient(90deg,transparent 79%,#a9e2ff28 79%,#a9e2ff09 79.3%),repeating-linear-gradient(0deg,transparent 0 11px,#96cae510 11px 12px),repeating-linear-gradient(90deg,transparent 0 19px,#96cae510 19px 20px)}
+#wave-trace{fill:none;stroke:#b6e4ec;stroke-width:1.35;filter:drop-shadow(0 0 3px #8addff7a)}
+.received-packet::after{content:"";position:absolute;left:0;bottom:7px;height:60px;width:1px;background:#efffff;box-shadow:0 0 9px 1px #a0e6ff;animation:trace-letter 4s ease-in-out both}
+body.motion-paused .received-packet::after{display:none}
+@media(prefers-reduced-motion:reduce){.received-packet::after{display:none}}
+@keyframes trace-letter{0%,100%{opacity:0}12%,88%{opacity:.9}to{left:100%}}
+#last-second{font-size:clamp(18px,3vw,22px);color:#ebf7f8;line-height:1.65;margin:0}
+#record-story{font-size:15px;line-height:1.95;margin:12px 0 24px}
+.record-footer{border-top:1px solid var(--border);padding-top:14px;font-size:13px;color:#93b2be;display:flex;align-items:center;justify-content:space-between}
+.record-footer b{font-weight:400;color:#d7e6eb}
+#record-done{color:#bfe7eb}
+@media(max-width:520px){
+  #record{padding:28px 21px}
+  .chronology{gap:10px}
+  #open-record{margin-top:8px;font-size:12px;padding-block:8px}
+  #open-record small{margin-left:10px}
+  #record-story{font-size:14px}
+  #record .close{right:9px;top:10px}
+  #record-title{margin-bottom:20px}
+  #response .echo-controls{gap:12px}
+  #response .primary{padding-inline:12px}
+}
+@media(max-width:355px){.chronology{gap:5px;font-size:13px}.timeshift{font-size:11px}}
+

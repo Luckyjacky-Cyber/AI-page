@@ -3,6 +3,7 @@
   const canvas = document.getElementById('gate-field');
   const ctx = canvas.getContext('2d');
   const control = document.getElementById('gate-switch');
+  const inbox = document.getElementById('open-record');
   const section = document.getElementById('explore');
   const body = document.body;
   const destination = document.querySelector('[data-scene="1"] img');
@@ -324,6 +325,10 @@
     lip(aperture,1.16,.98*power);
     lip(rim,.85,.39*power);
     const reply=signal(time)*(1-.72*surge);
+    if(inbox && !inbox.hidden){
+      const intensity=String(Math.round(reply*20)/20);
+      if(inbox.style.getPropertyValue('--pulse')!==intensity)inbox.style.setProperty('--pulse',intensity);
+    }
     for(const a of beacons){
       const pulse=.5+.5*Math.cos((a-current*.067)*TAU*3);
       const [x,y]=point(a,.18);

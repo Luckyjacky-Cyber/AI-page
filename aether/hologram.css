@@ -1,0 +1,154 @@
+/* The unexpanded annotation layer lives in the same moving plane as the hull. */
+#show-holo{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;padding:11px 18px;border:1px solid #b2cbd86b;background:#09131a99;color:#deebef;min-height:48px;font-size:14px;border-radius:2px}
+#show-holo:hover,#show-holo:focus-visible{color:white;background:#1d3541;border-color:#a9c8d3}
+.ship-links{display:flex;align-items:center;gap:22px;margin-top:12px}
+#inspect-ship{font-size:13px}
+#inspect-ship::after{content:" ↗";padding-left:3px;font-size:11px}
+body:not(.immersive) #fleet.is-current .vessel{pointer-events:auto;cursor:crosshair}
+body:not(.immersive) #fleet.is-current .vessel:active{cursor:pointer}
+.holo-overlay,.holo-lead,.holo-lead svg,#holo-parts{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.holo-overlay{opacity:0;transition:opacity .45s;visibility:hidden}
+.holo-lead{color:#a7d1df}
+.holo-lead svg{overflow:visible;fill:none;stroke:currentColor;stroke-width:1.1}
+.holo-lead svg path,.holo-lead svg circle{vector-effect:non-scaling-stroke}
+.holo-lead svg path{stroke-dasharray:480;transition:stroke-dashoffset .7s}
+.holo-lead svg circle:first-of-type{fill:#04112187}
+.part-label,.part-pin{position:absolute;transform:translate(-50%,-50%);border:0}
+.part-label{position:absolute;display:flex;white-space:nowrap;background:#08131dde;color:#cee3ee;align-items:center;justify-content:center;padding:8px 13px;font-size:13px;letter-spacing:.07em;border:1px solid #aacede57;border-radius:2px;text-shadow:0 1px 4px #020a10;line-height:1.45}
+.holo-overlay .part-label{font-size:clamp(11px,.88vw,14px);padding:5px 9px;letter-spacing:.1em;border-color:#cff5ff54;background:#020b14}
+.holo-overlay .holo-lead{color:#c4e2ef}
+.holo-overlay .holo-lead svg path{stroke-dashoffset:480}
+@media(hover:hover) and (min-width:851px){
+  body:not(.immersive) #fleet.is-current:not(.jumping) .vessel:hover .holo-overlay{opacity:1;visibility:visible}
+  #fleet .vessel:hover .holo-lead svg path{stroke-dashoffset:0}
+  #fleet .hangar:has(.vessel:hover) .ship-caption{opacity:0}
+}
+@media(min-width:851px) and (max-width:1240px){
+  #show-holo{font-size:13px;padding-inline:12px;gap:6px}
+  .ship-actions{gap:10px}
+}
+@media(max-width:520px){
+  #show-holo{font-size:13px;padding-inline:13px}
+  #jump{min-width:115px;padding-inline:13px}
+  .ship-links{margin-top:4px}
+}
+#hologram{
+  --cool:#bbebf5;--rule:#87b7c633;
+  width:min(1120px,95vw);max-width:none;max-height:94dvh;padding:0;
+  background:linear-gradient(136deg,#101e28 0%,#07101a 55%,#08131a 100%);
+  border:1px solid #a6c9d341;overscroll-behavior:contain
+}
+#hologram::backdrop{background:#02070bd6;backdrop-filter:blur(14px)}
+.holo-heading,.holo-tools,.holo-facts{display:flex;justify-content:space-between;gap:22px;align-items:center;padding-inline:4%}
+.holo-heading{padding-top:24px;padding-bottom:13px}
+#hologram .chapter{margin:0 0 3px;color:#9fbcc7;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em}
+#hologram .chapter i{height:1px;width:24px;background:#a1c5d166}
+#hologram .close{position:static;display:grid;place-items:center;width:42px;height:42px;line-height:1;color:#bed6df;font-size:28px;font-weight:300;background:#050d1470;border:1px solid #9fbacc47;border-radius:50%}
+#hologram .close:hover{color:white;background:#1f313d}
+#holo-title{font-size:clamp(20px,2.15vw,28px);margin:0;letter-spacing:.05em}
+.holo-tools{border-bottom:1px solid var(--rule);gap:12px}
+#holo-list,#holo-modes{display:flex;gap:8px}
+.holo-tools button{position:relative;border:0;background:transparent;padding:14px 12px;font-size:14px;letter-spacing:.07em;white-space:nowrap;color:#9db6c3}
+#holo-list button:first-child{padding-left:0}
+.holo-tools button:hover{color:white}
+.holo-tools button[aria-pressed=true]{color:#e0f6fb}
+#holo-list [aria-pressed=true]::after{position:absolute;content:'';bottom:-1px;left:0;right:0;height:2px;background:#b6e4ef;box-shadow:0 0 9px #a8e9ff6b}
+#holo-modes{gap:0;background:#07121c;border:1px solid var(--rule);border-radius:2px}
+#holo-modes button{font-size:13px;padding:8px 15px}
+#holo-modes button[aria-pressed=true]{background:#c7eff4;color:#06141e}
+.holo-field{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:235px;
+  background:radial-gradient(ellipse at 50% 48%,#21445657,transparent 65%),linear-gradient(90deg,#7799b20c 1px,transparent 1px),linear-gradient(#7799b20c 1px,transparent 1px),#040c14;
+  background-size:100%,38px 38px,38px 38px,100%;
+}
+.holo-field::before{content:'';pointer-events:none;position:absolute;inset:15px;--tick:linear-gradient(#a9dff075,#a9dff075);background:var(--tick) top left,var(--tick) top right,var(--tick) bottom right,var(--tick) bottom left;background-size:13px 1px;background-repeat:no-repeat}
+.holo-field::after{content:'';pointer-events:none;position:absolute;inset:15px;--tick:linear-gradient(#a9dff075,#a9dff075);background:var(--tick) top left,var(--tick) top right,var(--tick) bottom right,var(--tick) bottom left;background-size:1px 13px;background-repeat:no-repeat}
+#holo-figure{position:relative;width:min(86%,99dvh);aspect-ratio:2;margin-block:clamp(28px,4dvh,42px);min-width:min(86%,420px)}
+#holo-model,#holo-hull,#holo-contour,#holo-ribs,#holo-model::before,#holo-model::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#holo-model{isolation:isolate;mix-blend-mode:screen}
+#holo-hull{filter:grayscale(.53) contrast(1.02) brightness(.87)}
+#holo-contour{opacity:.26;mix-blend-mode:screen}
+#holo-ribs{color:#adebff;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;opacity:.19;mix-blend-mode:screen}
+#holo-model::after{content:'';background:repeating-linear-gradient(0deg,transparent 0 3px,#76bfec19 3px 4px);mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
+#hologram[data-lens="wire"] #holo-hull{opacity:.16;filter:grayscale(1) contrast(1.5)}
+#hologram[data-lens="wire"] #holo-ribs{opacity:.82;filter:drop-shadow(0 0 4px #68cdffa8)}
+#hologram[data-lens="wire"] #holo-contour{opacity:1}
+.scan-beam{position:absolute;left:0;top:0;height:100%;width:17%;background:linear-gradient(90deg,transparent,#85edff11 65%,#85e7ff47);mix-blend-mode:screen;animation:read-hull 5.5s ease-in-out infinite;mask-image:linear-gradient(transparent,#000 12% 88%,transparent)}
+.scan-beam::after{content:'';position:absolute;width:1px;right:0;height:100%;background:#cef4ff;box-shadow:0 0 9px 1px #7bf2ff}
+@keyframes read-hull{0%{opacity:0;transform:translateX(-90%)}12%,65%{opacity:.94}85%,100%{opacity:0;transform:translateX(510%)}}
+#holo-parts .part-label,#holo-parts .part-pin{pointer-events:auto}
+.part-pin{width:38px;height:38px;background:transparent}
+#holo-parts .active{color:#dbf8ff;z-index:1}
+#holo-parts .active svg{stroke-width:1.5;filter:drop-shadow(0 0 3px #9de6ff92)}
+#holo-parts .active .part-label{color:#0b2027;background:#cef2fa;text-shadow:none;border-color:#f7ffff;box-shadow:0 0 15px #65c3ff31}
+#holo-parts .active circle:first-of-type{stroke-width:2}
+.holo-facts{padding-block:24px;border-top:1px solid var(--rule);gap:36px;justify-content:start}
+.holo-facts>div{min-width:190px}
+#holo-index{font-size:11px;color:#94b5c2;letter-spacing:.07em}
+#holo-system{font-weight:400;color:#eff9fb;margin:6px 0 0;font-size:22px;letter-spacing:.06em}
+#holo-copy{font-size:15px;margin:0;padding-inline:28px 0;border-left:1px solid var(--rule);line-height:1.9;color:#b9ced8;min-height:3.8em}
+#holo-compare{--label:clamp(80px,10vw,124px);width:min(86%,86dvh);min-width:min(86%,410px);margin:26px auto 19px;container-type:inline-size}
+.scale-head,.scale-ships button{display:grid;width:100%;align-items:center}
+.scale-head{grid-template-columns:var(--label) repeat(4,1fr) 8%;color:#93b5c5;font-size:11px;white-space:nowrap;letter-spacing:.04em}
+.scale-ships{margin-top:12px;border-block:1px solid #a4cad730}
+.scale-ships button{position:relative;mix-blend-mode:screen;grid-template-columns:var(--label) 1fr;border:0;text-align:left;background:none;font-size:15px;color:#dcf4fb;padding:0;height:max(78px,calc((100cqw - var(--label)) * .145 + 28px))}
+.scale-ships button:first-child{height:max(110px,calc((100cqw - var(--label)) * .28 + 34px))}
+.scale-ships button:last-child{height:max(68px,calc((100cqw - var(--label)) * .054 + 38px))}
+.scale-ships button+button{border-top:1px solid #b7ebff1f}
+.scale-ships button:hover,.scale-ships button:focus-visible{background:#a2e7ff09}
+.scale-ships b{display:block;font-weight:400;color:#9cc7d6;font-size:13px;margin-top:4px;white-space:nowrap}
+.scale-box{position:relative;display:flex;align-items:center;width:100%;height:100%;background:linear-gradient(90deg,#9cd2e927 1px,transparent 1px) left top/23.255814% 100%}
+.scale-render{position:relative;height:100%;mix-blend-mode:screen}
+.scale-render img{position:absolute;max-width:none;display:block;height:auto;pointer-events:none}
+.scale-render::after{position:absolute;content:'';inset:auto 0 9px;height:5px;border:1px solid #a2cdda;border-top:none;opacity:.83}
+#holo-compare p{text-align:center;font-size:12px;color:#99bbc9;margin:13px 0 0}
+@media(max-width:850px){
+  #holo-modes button{padding-inline:11px}
+  .holo-tools button{padding-inline:8px;font-size:13px}
+  .holo-facts{gap:20px}
+  .holo-facts>div{min-width:165px}
+  #holo-copy{padding-left:20px;font-size:14px;min-height:5.7em}
+  .part-label{font-size:12px;padding:8px 10px}
+  .holo-lead svg{stroke-width:.95}
+}
+@media(max-width:670px){
+  #hologram{width:95vw;max-height:94dvh}
+  .holo-heading{padding:19px 5% 10px}
+  .holo-tools{flex-direction:column;gap:0;padding:0 5% 14px}
+  #holo-list,#holo-modes{width:100%;gap:0}
+  #holo-list{margin-bottom:12px}
+  #holo-list button,#holo-modes button{flex:1;font-size:13px;padding:10px 0;letter-spacing:.04em}
+  #holo-figure{width:90%;margin-block:49px}
+  #holo-parts{height:100%;top:0}
+  #holo-parts .part-label{font-size:12px;padding:8px;letter-spacing:.01em}
+  #holo-parts .holo-lead svg{stroke-width:.85}
+  #holo-parts .active svg{stroke-width:1.25}
+  .holo-facts{display:block;padding:20px 6% 24px}
+  #holo-system{font-size:19px;margin-top:4px}
+  #holo-copy{font-size:14px;padding:0;border:none;min-height:5.7em;margin-top:8px}
+  #holo-compare{--label:65px;width:86%;margin:25px auto}
+  .scale-ships button,.scale-ships button:first-child,.scale-ships button:last-child{font-size:13px}
+  .scale-ships button:not(:first-child){min-height:83px}
+  .scale-head,.scale-ships b{font-size:10px}
+  .scale-head span:last-child{text-align:right;transform:translateX(-8px)}
+  #holo-compare p{font-size:11px}
+  .scale-render::after{bottom:9px}
+  .holo-field::before,.holo-field::after{inset:9px}
+}
+@media(max-width:360px){
+  #holo-parts .part-label{font-size:11px;padding:7px 6px}
+  #holo-modes button{font-size:12px}
+  .scale-head{font-size:9px}
+}
+@media(min-width:671px) and (max-height:790px){
+  .holo-heading{padding-top:14px;padding-bottom:4px}
+  #holo-figure{width:min(83%,94dvh);margin-block:24px}
+  .holo-facts{padding-block:16px}
+  #holo-compare{margin-block:20px 12px}
+  #holo-compare{width:min(86%,78dvh);margin-block:17px 10px}
+  #hologram[data-lens="scale"] .holo-facts{padding-block:12px}
+  #hologram[data-lens="scale"] #holo-copy{min-height:0}
+  .scale-ships button:not(:first-child){min-height:62px}
+}
+@media(prefers-reduced-motion:reduce){.scan-beam{display:none}}
+body.motion-paused .scan-beam{display:none}
+

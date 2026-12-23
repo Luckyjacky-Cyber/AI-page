@@ -27,6 +27,8 @@
     {name:'守望号',latin:'THE SENTINEL',class:'AE—07 / 装甲护航舰',description:'永远航行在舰队最外侧。楔形舰艏与厚重装甲迎向碎石和辐射，为身后的同伴留下一条安静的航路。',length:'420',crew:'96',role:'航路护卫',view:'双叉舰艏 / 叠层装甲'},
     {name:'游隼号',latin:'THE PEREGRINE',class:'AE—12 / 高速侦察舰',description:'最先看见远方，也最晚离开黑暗。轻量陶瓷舰体与后掠翼面，让它成为穿越未知航域的第一道微光。',length:'138',crew:'18',role:'先遣侦察',view:'弧形后掠翼 / 双联推进'}
   ];
+  // The gallery and the instrument display use the same registry and scale.
+  window.aetherFleet = Object.freeze(ships.map(ship=>Object.freeze(ship)));
   const panels = [...document.querySelectorAll('.scene-panel')];
   const rail = [...document.querySelectorAll('.scene-nav a:not(.return-link)')];
   const chapterTabs = [...document.querySelectorAll('[data-chapter-choice]')];
@@ -59,7 +61,7 @@
     $('#intro').replaceChildren(document.createTextNode(c.intro[0]),document.createElement('br'),document.createTextNode(c.intro[1]));
     text('#log-text',c.log);text('#log-index','LOG '+c.number);text('#coordinates',c.coordinate);
     text('#world-name',c.name);text('#world-en',c.en);
-    text('#journey',index === 2 ? '重新启航' : '下一段航程');
+    text('#journey',index === 2 ? '重新启航' : index===0?'开启探索':'下一段航程');
     $('#signal-console').hidden = index !== 1;
     $('#chapter-log').setAttribute('aria-labelledby','chapter-tab-'+index);
     setTabs(chapterTabs,index);
@@ -85,6 +87,8 @@
   }
   function setSection(index) {
     if (section === index && document.body.dataset.section !== undefined) return;
+    // Returning from a completed transmission takes the next visit home to the gate.
+    if(section===3 && index!==3 && document.body.hasAttribute('data-transmission') && chapter!==0)selectChapter(0);
     section=index;document.body.dataset.section=index;document.body.dataset.chapter=index===0?chapter:index+2;
     panels.forEach((panel,i)=>panel.classList.toggle('is-current',i===index));
     rail.forEach((link,i)=>{ if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current'); });
@@ -102,6 +106,14 @@
   function scheduleSection(){if(!scrollFrame)scrollFrame=requestAnimationFrame(syncSection);}
   addEventListener('scroll',scheduleSection,{passive:true});addEventListener('resize',scheduleSection,{passive:true});addEventListener('load',scheduleSection);
   bindTabs(chapterTabs,selectChapter);bindTabs(logTabs,selectLog);bindTabs(shipTabs,selectShip);
+  document.addEventListener('aether:arrival',event=>{
+    const index=event.detail;
+    if(index!==0 && index!==1)return;
+    selectChapter(index);
+    $('#explore').scrollIntoView({block:'start',behavior:'instant'});
+    syncSection();
+    if(location.hash!=='#explore')history.replaceState(null,'','#explore');
+  });
   $('#journey').addEventListener('click',()=>selectChapter((chapter+1)%3));
   $('#read-current-log').addEventListener('click',()=>{selectLog(chapter);$('#archive').scrollIntoView(); history.replaceState(null,'','#archive');});
   $('#next-log').addEventListener('click',()=>selectLog((log+1)%3));
@@ -112,7 +124,7 @@
   selectShip(0);
   function immersive(on){document.body.classList.toggle('immersive',on);$('#mode').setAttribute('aria-pressed',String(on));text('#mode',on?'退出沉浸':'沉浸模式');}
   $('#mode').addEventListener('click',()=>immersive(!document.body.classList.contains('immersive')));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape')immersive(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('dialog[open]'))immersive(false);});
   const about=$('#about');
   $('#story-open').addEventListener('click',()=>about.showModal());
   $('#story-close').addEventListener('click',()=>about.close());
