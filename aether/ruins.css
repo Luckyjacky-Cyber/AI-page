@@ -1,0 +1,223 @@
+/* The overlay, sight buttons and plate all share the image coordinate system. */
+body[data-chapter="6"]{--accent:#f4dab1}
+body[data-chapter="6"] .shade{background:#05090c}
+#ruins{--brass:#f3d6a5;--warm-rule:#e6cf9e42;--accent:var(--brass);overflow:clip;isolation:isolate;min-height:max(100svh,755px);background:#04090c;overflow-anchor:none;padding-bottom:25px}
+.ruin-plot{position:absolute;inset:0;overflow:hidden;container-type:size;isolation:isolate;z-index:-1;user-select:none}
+.ruin-frame{position:absolute;left:65%;top:25%;transform:translate(-65%,-25%);width:max(100%,150cqh);aspect-ratio:1.5;animation:relic-orbit 38s ease-in-out infinite alternate}
+.ruin-frame img,.ruin-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ruin-frame img{filter:saturate(.73) contrast(1.01)}
+.ruin-lines{overflow:visible;mix-blend-mode:screen}
+.ruin-plot::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#03070bf5 0%,#04090cd9 24%,#04090c99 40%,transparent 55%,#03091009 77%,#020609ce 94%),linear-gradient(#03080eb0,transparent 21%,transparent 70%,#050a10f2 98%)}
+#ruins:not(.is-current) .ruin-frame,#ruins:not(.is-current) .ruin-frame *{animation-play-state:paused}
+@keyframes relic-orbit{0%{scale:1}100%{scale:1.024;translate:-.45% .25%}}
+#relic-dust circle{fill:#fff0ce;animation:eddies 16s linear infinite}
+@keyframes eddies{0%{opacity:0;transform:translate(0,0)}25%,73%{opacity:.68}100%{opacity:0;transform:translate(-70px,-43px)}}
+.engraving{fill:none;stroke:#fff2bf;stroke-width:1.7;opacity:0;filter:drop-shadow(0 0 4px #ffcc5c);transition:opacity .55s}
+.engraving.lit{opacity:.84}
+.engraving.lit path{stroke-dasharray:1270;animation:rune-trace 1.75s cubic-bezier(.2,.7,.25,1) both}
+@keyframes rune-trace{from{stroke-dashoffset:1270}to{stroke-dashoffset:0}}
+.relic-light{opacity:.07}
+.etched .relic-light{opacity:.8;animation:relight 17s ease-in-out infinite}
+@keyframes relight{0%,5%,10%,15%,20%,100%{opacity:.3}2%,7%,12%,17%,19%{opacity:.95}}
+.ruin-pin{
+  z-index:2;position:absolute;left:var(--x);top:var(--y);
+  transform:translate(-50%,-50%);display:grid;place-items:center;
+  width:58px;height:58px;padding:0;color:#ffedc9;
+  border-radius:50%;background:transparent;border:0
+}
+.ruin-pin i{display:block;position:relative;width:29px;height:29px;border:1px solid #fff0ced6;border-radius:50%;background:#040b11a8;box-shadow:0 2px 22px #0009,inset 0 0 10px #02070c;transition:transform .25s}
+.ruin-pin i::before,.ruin-pin i::after{content:"";position:absolute;inset:50% auto auto 50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:#ffedc6;box-shadow:0 0 10px #ffd087}
+.ruin-pin i::after{width:43px;height:43px;border:1px solid #ffe6b3a6;border-radius:50%;border-style:dashed;background:none;box-shadow:none;animation:probe-dial 28s linear infinite}
+@keyframes probe-dial{to{transform:translate(-50%,-50%) rotate(405deg)}}
+.ruin-pin span{display:block;white-space:nowrap;position:absolute;left:50%;top:98%;transform:translateX(-50%);font-size:12px;letter-spacing:.1em;font-weight:400;line-height:1.4;padding:5px 10px;color:#ffeeca;background:#030a0ed9;backdrop-filter:blur(9px);border:1px solid var(--warm-rule);border-radius:2px}
+.ruin-pin[data-site="0"] span{top:50%;left:100%;transform:translateY(-50%)}
+.ruin-pin:hover i,.ruin-pin:focus-visible i{transform:scale(1.13)}
+.ruin-pin.found i::before{box-shadow:none;background:none;width:5px;height:10px;transform:translate(-50%,-64%) rotate(45deg);border-right:2px solid;border-bottom:2px solid}
+.ruin-pin.found i::after{animation:none;border:1px solid #ffe3b357;width:37px;height:37px}
+.ruin-pin[aria-pressed="true"] span,.ruin-pin:hover span,.ruin-pin:focus-visible span{background:#f0d9b5;color:#0e171b}
+.ruin-pin.reading i::after{animation-duration:1.5s;border-style:dotted}
+.ruin-pin[aria-disabled=true],#dig-action[aria-disabled=true]{cursor:progress}
+.ruin-beam{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}
+.surveying .ruin-beam{display:block}
+.ruin-beam::after,.ruin-beam::before{content:'';position:absolute;mix-blend-mode:screen}
+.ruin-beam::before{left:var(--scan-x);top:var(--scan-y);width:10px;height:10px;border:1px solid #ffe6b4;border-radius:50%;animation:sweep-wave 1.42s cubic-bezier(.12,.39,.65,1) both}
+@keyframes sweep-wave{0%{opacity:0;transform:translate(-50%,-50%) scale(1)}12%{opacity:.58}100%{opacity:0;transform:translate(-50%,-50%) scale(44);border-width:.1px}}
+.ruin-beam::after{left:var(--scan-x);top:var(--scan-y);width:min(550px,46vw);height:128px;background:linear-gradient(0deg,#ffebba6b,#e2c78b19 19%,transparent);border-bottom:1px solid #fff2cb;mask-image:linear-gradient(90deg,transparent,black 45% 55%,transparent);animation:sweep 1.42s ease-in-out both}
+@keyframes sweep{0%{transform:translate(-50%,-225%);opacity:0}30%,69%{opacity:.86}100%{transform:translate(-50%,64%);opacity:0}}
+#ruins .scene-top{color:#d1c7b4;pointer-events:none;text-shadow:0 1px 9px black}
+#ruins .eyebrow{color:#e6d7bd}
+#ruins .eyebrow::before{background:var(--brass)}
+.ruin-copy{position:relative;max-width:min(38vw,485px);margin:auto 0;padding:38px 0 20px}
+.ruin-copy .chapter{color:#ccb993;font-size:11px;letter-spacing:.18em;margin-bottom:14px}
+#ruin-title{letter-spacing:.025em;color:#f7f1e9;font-size:clamp(46px,5.1vw,82px);line-height:1.23;margin-bottom:22px}
+.ruin-progress,.strips,.ruin-actions,.cipher-actions,.dial-keys,.transmission-bars{display:flex;align-items:center}
+.ruin-progress{gap:22px;color:var(--brass);border-bottom:1px solid var(--warm-rule);font-size:13px;letter-spacing:.12em;padding-bottom:15px}
+.strips{gap:4px}
+.strips i{height:2px;width:27px;background:#e7d8b638}
+.strips i.lit{background:#ffe2af;box-shadow:0 0 6px #ffd79b6b}
+#ruin-log{min-height:188px;padding-top:19px;text-shadow:0 2px 6px #03070a}
+#ruin-subject{font-weight:400;font-size:21px;letter-spacing:.04em;margin:0 0 10px;color:#f1e9dc}
+#ruin-story{margin:0;text-wrap:pretty;font-weight:300;font-size:15px;line-height:1.95;color:#ced7db}
+.ruin-actions{gap:22px;margin-top:20px}
+.ruin-actions .primary,#cipher .primary{background:#f4dfba;border-color:#f7e7ce;color:#15191d;gap:12px}
+#dig-action{min-width:155px;scroll-margin-block:110px 96px}
+#dig-action:hover,#cipher .primary:hover{background:#fff4e1}
+#ruins .quiet-button,#cipher .quiet-button{color:#dfd4c1;border-bottom-color:#af9d7f8c;white-space:nowrap}
+#ruins .quiet-button:hover,#cipher .quiet-button:hover{color:#fff9ef}
+#ruins .relic-foot{border-color:var(--warm-rule);margin-top:18px;min-height:65px;background:linear-gradient(transparent,#050b0f4d);color:#b0bfc5}
+#ruins .log-label{color:#e4cfa5;border-color:var(--warm-rule)}
+#ruins .relic-foot .quiet-button{font-size:13px;scroll-margin-bottom:100px}
+#ruin-home{margin-left:auto}
+#to-ruins,#replay{white-space:nowrap;font-size:13px;scroll-margin-bottom:100px}
+#to-ruins{color:#f3ddbd}
+body.immersive #ruins .ruin-plot{visibility:visible;opacity:1;pointer-events:none}
+body.immersive #ruins .ruin-plot::after{opacity:.25}
+body.immersive .ruin-pin,body.immersive .ruin-beam{visibility:hidden}
+
+
+/* The three concentric controls occupy separate hit areas over the dial. */
+#cipher{
+  --brass:#f3d6a5;--warm-rule:#e6cf9e42;--accent:var(--brass);
+  width:min(975px,94vw);max-width:none;max-height:92svh;max-height:92dvh;padding:0;
+  background:radial-gradient(ellipse at 20% 35%,#302d245e,transparent 60%),#091014;
+  border:1px solid #a59b8061;box-shadow:0 16px 96px #000d;overscroll-behavior:contain
+}
+#cipher::backdrop{background:#03080adc;backdrop-filter:blur(16px)}
+#cipher[open]{display:grid;grid-template-columns:49% 51%;align-items:center}
+#cipher .close{z-index:3;font-weight:300;line-height:1.2;padding:4px 10px;color:#d3ccbf;right:10px;top:9px}
+#cipher .close:hover{color:white}
+.cipher-display{position:relative;aspect-ratio:1;width:98%;margin:auto;background:radial-gradient(closest-side,#ffdfa60b,transparent);user-select:none}
+#dial-map{display:block;width:100%;height:auto}
+.disc,#disc-eye{transform-box:view-box;transform-origin:0 0;transition:transform .65s cubic-bezier(.18,.88,.34,1),filter .8s}
+.disc.locked>circle:first-child{opacity:.31;stroke:#c5a264}
+.aligned #disc-eye{transform:scale(1.25);filter:drop-shadow(0 0 12px #ffc561)}
+.turn-ring{position:absolute;border-radius:50%;background:transparent;border:0;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;transition:box-shadow .2s}
+.turn-ring.outer{width:81%}
+.turn-ring.middle{width:60%}
+.turn-ring.inner{width:40%}
+.turn-ring[aria-disabled=true],.dial-keys [aria-disabled=true]{cursor:default}
+.turn-ring[aria-disabled=false]:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px #fff2c768,inset 0 0 25px #f0c16f23}
+.transmission-bars{position:absolute;left:50%;top:96%;transform:translate(-50%,-50%);gap:6px}
+.transmission-bars i{width:5px;height:3px;background:#857861}
+.transmission-bars i:last-child{width:19px}
+.aligned .transmission-bars i{background:#ffe7b2;box-shadow:0 0 6px #f9c66f}
+.cipher-copy{padding:68px clamp(30px,4vw,65px) 57px 20px}
+#cipher .chapter{color:#d0b786;margin-bottom:13px;letter-spacing:.18em}
+#cipher-title{color:#f9efdb;font-size:clamp(30px,3.3vw,42px);letter-spacing:.03em;margin:0 0 20px;outline:none}
+.cipher-copy p{font-size:15px;color:#c0cbd0;line-height:1.9;letter-spacing:.02em}
+.dial-keys{gap:10px;margin:25px 0 18px}
+.dial-keys button{display:flex;align-items:center;gap:12px;justify-content:center;flex:1;color:#e9d7bb;font-size:14px;background:#f3d6a505;border:1px solid var(--warm-rule);padding:13px 0}
+.dial-keys button[aria-disabled=false]:hover,.dial-keys button[aria-disabled=false]:focus-visible{background:#f3d6a510;border-color:#f3d6a5a6}
+.dial-keys button[aria-disabled=true]{background:#f3d6a51c;color:#ffe4a7}
+.dial-keys button span{font-size:18px;line-height:1}
+#dial-status{font-size:13px;color:var(--brass);margin:0;min-height:3.5em}
+.cipher-actions{min-height:52px;flex-wrap:wrap;gap:20px;margin-top:14px}
+#translation .inscription{font-size:clamp(17px,1.6vw,22px);line-height:1.7;color:#ffdfad;margin:0}
+#last-line{font-size:14px;color:#c8c1b1;border-top:1px solid var(--warm-rule);padding-top:14px}
+#translation .cipher-actions{margin-top:25px}
+body.motion-paused .engraving.lit path{animation:none}
+body.motion-paused #ruins *,body.motion-paused #cipher *{transition:none!important}
+@media(max-height:680px) and (min-width:851px){
+  .scene-nav a{min-height:43px}
+  .scene-nav .return-link{margin-top:11px}
+  #ruins{min-height:675px;padding-top:115px}
+  .ruin-copy{padding-block:24px 8px}
+}
+@media(max-width:1100px) and (min-width:851px){
+  .ruin-frame{left:62%;transform:translate(-66%,-25%)}
+  .ruin-copy{max-width:39vw}
+  #ruin-log{min-height:204px}
+  #ruins .relic-foot{gap:14px}
+}
+@media(max-width:850px){
+  #ruins{padding-top:112px;padding-bottom:100px;min-height:100svh}
+  #ruins .scene-top{position:absolute;top:125px;z-index:1}
+  .ruin-plot{position:relative;inset:auto;margin-inline:-6vw;height:clamp(265px,max(37svh,41vw + 104px),465px)}
+  .ruin-plot::after{background:linear-gradient(180deg,#04090c,transparent 12% 84%,#04090c 99%)}
+  .ruin-frame{left:64%;top:41%;width:max(136%,150cqh);transform:translate(-64%,-41%)}
+  .ruin-copy{max-width:620px;width:100%;margin:auto 0;padding:14px 0 0}
+  .ruin-copy .chapter{font-size:10px;margin-bottom:9px}
+  #ruin-title{font-size:clamp(36px,8vw,52px);margin-bottom:16px}
+  .ruin-progress{padding-bottom:12px}
+  #ruin-log{min-height:0;padding-top:14px}
+  #ruin-subject{font-size:18px;margin-bottom:8px}
+  #ruin-story{font-size:14px;line-height:1.8}
+  #ruins .relic-foot{min-height:0;gap:8px 16px}
+  #ruins .relic-foot .quiet-button{line-height:1.55}
+  #ruins .relic-foot p{flex-basis:100%;margin:0 0 3px}
+  #ruins .log-label{display:none}
+  #ruins #dig-reset{margin-left:0}
+  #ruins .ruin-pin{scroll-margin-block:135px 100px}
+  body.immersive #ruins .ruin-plot{position:absolute;inset:0;height:auto;margin:0}
+  body.immersive #ruins .ruin-frame{left:67%;top:42%;transform:translate(-67%,-42%);width:max(100%,150cqh)}
+  #echo .scene-foot p{flex-basis:100%;margin:0}
+  #replay{margin-left:0}
+}
+@media(max-width:740px){
+  #cipher[open]{grid-template-columns:100%;width:min(510px,94vw);padding:18px 0 0}
+  .cipher-display{width:min(73vw,35svh,300px)}
+  .cipher-copy{padding:20px clamp(20px,6vw,38px) 26px}
+  #cipher .chapter{margin:0 0 6px;font-size:10px}
+  #cipher-title{margin:0 0 9px;font-size:28px}
+  .cipher-copy p{font-size:14px;line-height:1.75;margin:8px 0 12px}
+  .dial-keys{margin:15px 0 12px;gap:6px}
+  .dial-keys button{font-size:13px;gap:6px}
+  .cipher-actions,#translation .cipher-actions{margin-top:10px;gap:12px}
+  #dial-status{min-height:1.8em}
+  #last-line{font-size:13px;padding-top:10px}
+  #cipher.revealed .cipher-display{width:min(55vw,27svh,245px)}
+  #cipher .primary{padding-inline:14px}
+}
+@media(max-width:610px){
+  .scene-nav a b{display:none}
+  .scene-nav a{white-space:nowrap}
+  .ruin-pin{width:49px;height:49px}
+  .ruin-pin span{font-size:11px;letter-spacing:0;padding:4px 7px}
+  .ruin-pin i{width:25px;height:25px}
+  .ruin-pin i::after{height:36px;width:36px}
+  .ruin-pin.found i::after{width:31px;height:31px}
+  .ruin-beam::after{width:68vw}
+  .ruin-frame{width:max(146%,150cqh)}
+}
+@media(max-width:365px){
+  .scene-nav a{font-size:11px}
+  .ruin-actions{gap:15px}
+  #dig-action{min-width:140px}
+  .ruin-frame{left:60%}
+  #ruins .scene-top{top:101px}
+  #cipher .quiet-button{font-size:12px}
+  .cipher-actions{gap:9px}
+}
+@media(max-width:740px) and (max-height:665px){
+  #cipher[open]{padding-top:9px}
+  #cipher .cipher-display{width:min(53vw,32svh)}
+  #cipher.revealed .cipher-display{width:min(42vw,22svh)}
+  #cipher .cipher-copy{padding-block:9px 16px}
+  #cipher .chapter{display:none}
+  #cipher-title{font-size:24px;margin-bottom:4px}
+  .cipher-copy p{margin:5px 0 8px;line-height:1.65}
+  #cipher .dial-keys{margin-block:10px 7px}
+  #cipher .cipher-actions{margin-top:6px;min-height:42px}
+  #last-line{padding-top:8px}
+}
+@media(max-height:520px) and (min-width:560px){
+  #cipher[open]{grid-template-columns:44% 56%;width:min(94vw,840px);padding-top:0}
+  #cipher .cipher-display{width:min(100%,80svh)}
+  #cipher .cipher-copy{padding:22px 30px 20px 10px}
+  #cipher .chapter{display:none}
+  #cipher-title{font-size:24px;margin:0 0 8px}
+  #cipher .cipher-copy p{font-size:13px;line-height:1.55;margin:6px 0}
+  #cipher .dial-keys{margin:10px 0}
+  #cipher .cipher-actions{margin-top:4px;min-height:46px}
+  #dial-status{min-height:1.7em}
+  #cipher .primary{padding:10px 12px;min-height:42px}
+}
+@media(max-height:520px) and (min-width:851px){
+  .scene-nav{top:57%}
+  .scene-nav a{min-height:37px;font-size:13px}
+  .scene-nav .return-link,.scene-meter,.rail-caption{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .engraving.lit path{animation:none}
+}
+

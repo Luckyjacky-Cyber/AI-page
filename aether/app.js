@@ -93,7 +93,7 @@
     panels.forEach((panel,i)=>panel.classList.toggle('is-current',i===index));
     rail.forEach((link,i)=>{ if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current'); });
     text('#scene-number','0'+(index+1));$('#meter-fill').style.width=((index+1)/panels.length*100)+'%';
-    text('#sector',index===0?chapters[chapter].sector:['','AR','FL','17'][index]);
+    text('#sector',index===0?chapters[chapter].sector:['','AR','FL','17','31'][index]);
   }
   let scrollFrame=0;
   function syncSection() {
@@ -113,6 +113,11 @@
     $('#explore').scrollIntoView({block:'start',behavior:'instant'});
     syncSection();
     if(location.hash!=='#explore')history.replaceState(null,'','#explore');
+  });
+  $('#ruin-home').addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();document.dispatchEvent(new CustomEvent('aether:arrival',{detail:0}));
+    $('#journey').focus({preventScroll:true});
   });
   $('#journey').addEventListener('click',()=>selectChapter((chapter+1)%3));
   $('#read-current-log').addEventListener('click',()=>{selectLog(chapter);$('#archive').scrollIntoView(); history.replaceState(null,'','#archive');});

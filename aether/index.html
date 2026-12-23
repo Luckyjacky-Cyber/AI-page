@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AETHER 以太 — 越过已知边界</title>
-<meta name="description" content="越过星门，阅读远征日志，探索三艘星舰。在回声星图收集三段信号，决定第十七秒要传回过去的声音。">
+<meta name="description" content="越过星门，阅读远征日志，探索三艘星舰。在回声星图收集三段信号，决定第十七秒要传回过去的声音。在失落文明的遗迹中破译星门建造者的碑文。">
 <meta name="theme-color" content="#070b10">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b10'/%3E%3Cpath d='M7 24 16 6 25 24M11 19h10' fill='none' stroke='%23a9edfa' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="hero.png">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="passage.css?v=12">
 <link rel="stylesheet" href="hologram.css?v=12">
 <link rel="stylesheet" href="return.css?v=12">
+<link rel="stylesheet" href="ruins.css?v=13"><link rel="stylesheet" href="sound.css?v=13">
 </head>
 <body data-chapter="0" data-ship="0">
 <a class="skip-link" href="#explore">跳到航行内容</a>
@@ -35,6 +36,23 @@
 <a class="brand" href="#explore" aria-label="AETHER 以太首页"><span class="mark">Λ</span><span>AETHER<small>以 太 · 深 空 远 征</small></span></a>
 <span class="header-coordinate">EXPEDITION 2186 <i></i> SECTOR <span id="sector">07</span></span>
 <div class="header-actions"><button id="story-open" class="text-button">关于以太</button><button id="mode" class="mode" aria-pressed="false">沉浸模式</button></div>
+<div class="sound-dock">
+  <button id="sound-toggle" type="button" aria-pressed="false" aria-label="开启环境音" title="开启环境音">
+    <svg viewBox="0 0 23 22" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.45" aria-hidden="true">
+      <path d="M3 9v4M7 5v12M11 2v18M15 7v8M19 5v12"/>
+      <path class="mute-line" d="M2 20 21 2"/>
+    </svg>
+    <span>开启声音</span>
+  </button>
+  <button id="sound-more" aria-controls="mixer" aria-expanded="false" type="button" aria-label="声音设置" title="声音设置"><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></button>
+  <div id="mixer" hidden>
+    <div class="mix-summary"><span>深空环境音</span><span id="audio-state" role="status">已关闭</span></div>
+    <div class="mix-track"><i aria-hidden="true"></i><span id="track-name">轨道之门</span></div>
+    <label for="music-level">配乐 <input id="music-level" type="range" min="0" max="100" step="1" value="42"><output for="music-level">42%</output></label>
+    <label for="fx-level">音效 <input id="fx-level" type="range" min="0" max="100" step="1" value="52"><output for="fx-level">52%</output></label>
+    <button id="mix-power" class="quiet-button" type="button">开启环境音</button>
+  </div>
+</div>
 </header>
 <nav class="scene-nav" aria-label="场景导航">
 <span class="rail-caption">航 行 索 引</span>
@@ -42,6 +60,7 @@
 <a href="#archive"><span>航行档案</span><b>02</b></a>
 <a href="#fleet"><span>星舰图鉴</span><b>03</b></a>
 <a href="#echo"><span>回声星图</span><b>04</b></a>
+<a href="#ruins"><span>失落文明</span><b>05</b></a>
 <a href="#explore" class="return-link">返回起点</a>
 </nav>
 <main>
@@ -148,8 +167,108 @@
       <button class="point p3" data-point="3" hidden><i></i><span>潮汐湾</span></button>
     </div>
   </div>
-  <div class="scene-foot"><span class="log-label">1420 MHz</span><p id="echo-note">选择星图上的坐标接收信号，顺序不限。</p><button class="quiet-button" id="replay" hidden>重新探索</button></div>
+  <div class="scene-foot"><span class="log-label">1420 MHz</span><p id="echo-note">选择星图上的坐标接收信号，顺序不限。</p><button class="quiet-button" id="replay" hidden>重新探索</button><a class="quiet-button" id="to-ruins" href="#ruins">探索失落文明 ↓</a></div>
 </section>
+<section id="ruins" class="scene-panel ruin-panel" data-section="4" aria-labelledby="ruin-title">
+  <div class="scene-top"><span class="eyebrow">THE LOST CIVILIZATION</span><span>遗迹调查　/　零号环</span></div>
+  <div class="ruin-plot" role="group" aria-label="选择要扫描的遗迹">
+    <div class="ruin-frame">
+      <img src="ruins.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="恒星边缘，一道断裂的巨环围绕着黑色石碑。">
+      <svg viewBox="0 0 1536 1024" fill="none" aria-hidden="true" class="ruin-lines">
+        <defs>
+          <linearGradient id="solar"><stop stop-color="#fcf6dc" stop-opacity="0"/><stop offset=".38" stop-color="#fffbe7"/><stop offset=".74" stop-color="#ffdbae"/><stop offset="1" stop-color="#efcf89" stop-opacity=".1"/></linearGradient>
+          <radialGradient id="torch"><stop stop-color="#ffffec"/><stop offset=".08" stop-color="#ffebad" stop-opacity=".9"/><stop offset=".3" stop-color="#fcc878" stop-opacity=".27"/><stop offset="1" stop-color="#fcc878" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="engraving" data-etched="0">
+          <path d="M525 562Q505 470 591 379T831 226Q986 155 1163 131M562 487Q591 369 800 268T1168 153"/>
+          <path d="M557 424L574 428L577 450M666 313L679 329L683 354M742 263L756 284L758 300M920 192L932 204L929 222M1017 156L1026 167L1036 186"/>
+        </g>
+        <g class="engraving" data-etched="1">
+          <path d="M692 545Q828 620 1100 651T1514 702M699 560Q816 641 1114 676T1517 731"/>
+          <path d="M834 594L910 611L944 631L909 649L864 640L838 626M875 605L907 617L927 632L908 640L874 631M941 643L1015 654L1058 645M1088 667L1157 672"/>
+        </g>
+        <g class="engraving" data-etched="2">
+          <path d="M1102 544L1111 352L1216 296L1229 545ZM1156 546L1162 329M1141 544Q1152 475 1223 464M1107 465Q1150 475 1150 512M1117 475Q1113 418 1157 402Q1200 407 1205 466"/>
+          <ellipse cx="1158" cy="470" rx="19" ry="24"/>
+          <ellipse cx="1161" cy="552" rx="101" ry="10"/>
+        </g>
+        <g id="relic-dust"></g>
+        <g class="relic-light"><circle cx="1158" cy="470" r="122" fill="url(#torch)"/><path d="M1027 470H1291" stroke="url(#solar)" stroke-width="1.5"/></g>
+      </svg>
+      <button class="ruin-pin" data-site="0" style="--x:54.8%;--y:21.9%" aria-label="扫描断环" aria-pressed="false"><i></i><span>01　断环</span></button>
+      <button class="ruin-pin" data-site="1" style="--x:61.2%;--y:61.5%" aria-label="扫描刻槽" aria-pressed="false"><i></i><span>02　刻槽</span></button>
+      <button class="ruin-pin" data-site="2" style="--x:75.4%;--y:45.9%" aria-label="扫描主碑" aria-pressed="false"><i></i><span>03　主碑</span></button>
+    </div>
+    <div class="ruin-beam" aria-hidden="true"></div>
+  </div>
+  <div class="ruin-copy">
+    <p class="chapter">SECTOR 31　/　2186.07.05</p>
+    <h2 id="ruin-title">失落文明</h2>
+    <div class="ruin-progress">
+      <span id="dig-progress">遗迹扫描　0 / 3</span>
+      <span class="strips" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <article id="ruin-log" aria-live="polite" aria-atomic="true">
+      <h3 id="ruin-subject">恒星背面的灯</h3>
+      <p id="ruin-story">断裂的巨环贴着恒星缓缓转动。三万二千年，未见一盏灯火。<br><br>远汐号熄灭引擎。十七秒后，中央的石碑亮了一下。</p>
+    </article>
+    <div class="ruin-actions">
+      <button id="dig-action" class="primary" type="button"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5M1 10h18"/><circle cx="10" cy="10" r="4"/></svg><span>扫描断环</span></button>
+      <button id="dig-review" type="button" class="quiet-button" hidden>观察全景</button>
+    </div>
+  </div>
+  <div class="scene-foot relic-foot">
+    <span class="log-label">AE—31</span>
+    <p id="dig-note">点击遗迹上的三个坐标，寻找星门建造者留下的痕迹。</p>
+    <button id="dig-reset" class="quiet-button" hidden>重新调查</button>
+    <a class="quiet-button" id="ruin-home" href="#explore">返回星门 ↑</a>
+  </div>
+</section>
+<dialog id="cipher" aria-labelledby="cipher-title">
+  <button class="close" type="button" aria-label="关闭碑文">×</button>
+  <div class="cipher-display">
+    <svg id="dial-map" viewBox="-200 -200 400 400" fill="none" aria-hidden="true">
+      <defs><radialGradient id="sun-heart"><stop stop-color="#fffef2"/><stop offset=".1" stop-color="#ffe7ab"/><stop offset=".26" stop-color="#fdc579" stop-opacity=".56"/><stop offset="1" stop-color="#f9c681" stop-opacity="0"/></radialGradient></defs>
+      <circle r="176" stroke="#baa885" stroke-opacity=".36" stroke-dasharray="1 5"/>
+      <path d="M-6 -191H6L0 -181Z" fill="#fff2c4"/>
+      <path d="M0 -178V-31M-186 0H186M0 42V186" stroke="#ead3ab" stroke-opacity=".24" stroke-dasharray="3 5"/>
+      <g id="disc-rails"></g>
+      <g id="disc-eye">
+        <circle r="46" fill="url(#sun-heart)"/>
+        <circle r="27" stroke="#ffe3aa" stroke-opacity=".48"/>
+        <circle r="37" stroke="#ffe3aa" stroke-opacity=".36" stroke-dasharray="4 6"/>
+        <path d="M-44 0H44" stroke="#ffe4b2" stroke-width=".8"/>
+      </g>
+    </svg>
+    <button class="turn-ring outer" data-wheel="0" aria-label="转动外环"></button>
+    <button class="turn-ring middle" data-wheel="1" aria-label="转动中环"></button>
+    <button class="turn-ring inner" data-wheel="2" aria-label="转动内环"></button>
+    <span class="transmission-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="cipher-copy">
+    <p class="chapter">零号环　/　主碑</p>
+    <h2 id="cipher-title" tabindex="-1">破译碑文</h2>
+    <div id="puzzle">
+      <p>断环标出方向，刻槽记录了间隔。转动三道刻环，让三枚亮点都停在正上方的三角标记下。</p>
+      <div class="dial-keys" role="group" aria-label="顺时针转动九十度">
+        <button data-turn="0">外环 <span>↻</span></button>
+        <button data-turn="1">中环 <span>↻</span></button>
+        <button data-turn="2">内环 <span>↻</span></button>
+      </div>
+      <p id="dial-status" role="status"></p>
+      <div class="cipher-actions"><button id="assist" class="quiet-button">自动对齐</button><button id="translate" class="primary" hidden>展开译文</button></div>
+    </div>
+    <article id="translation" hidden>
+      <p class="inscription">“我们把最后一座城拆了，<br>用它的骨架造了这扇门。”</p>
+      <p>“最晚出发的那艘船上，有我们的孩子。请把你们听见的第一声回音送回来，让他们知道，门的另一边有人。”</p>
+      <p id="last-line"></p>
+      <div class="cipher-actions">
+        <button type="button" class="primary" id="follow-signal">前往回声星图</button>
+        <button type="button" class="quiet-button" id="close-cipher">返回遗迹</button>
+      </div>
+    </article>
+  </div>
+</dialog>
 <dialog id="coast" aria-labelledby="coast-title">
   <button class="close" aria-label="返回星图" id="leave-coast">×</button>
   <div class="coast-copy">
@@ -167,7 +286,7 @@
   </div>
 </dialog>
 </main>
-<div class="scene-meter" aria-hidden="true"><span id="scene-number">01</span><span class="meter-track"><i id="meter-fill"></i></span><span>04</span></div>
+<div class="scene-meter" aria-hidden="true"><span id="scene-number">01</span><span class="meter-track"><i id="meter-fill"></i></span><span>05</span></div>
 <dialog id="passage" aria-label="穿越星门，前往静默航域">
   <canvas aria-hidden="true"></canvas>
   <div class="passage-fade" aria-hidden="true"></div>
@@ -238,11 +357,12 @@
 <div class="sights" role="group" aria-label="选择舰体特写"><button></button><button></button><button></button></div>
 </div>
 </dialog>
-<dialog id="about"><button class="close" id="story-close" aria-label="关闭介绍">×</button><p class="chapter">THE AETHER INITIATIVE</p><h2>好奇心，<br>是我们的引力。</h2><p>公元 2186 年，三艘星舰离开熟悉的星系，驶向无人抵达的边界。一段来自过去的信号，让这次寻找新家园的旅程，变成了对人类自身的追问。</p><p>这是一个虚构的科幻叙事体验。可以滚动浏览，也可以通过场景索引切换；开启沉浸模式，静静欣赏深空。</p><button class="primary" id="story-go">继续航行</button></dialog>
-<script src="app.js?v=12"></script><script src="motion.js?v=8"></script>
+<dialog id="about"><button class="close" id="story-close" aria-label="关闭介绍">×</button><p class="chapter">THE AETHER INITIATIVE</p><h2>好奇心，<br>是我们的引力。</h2><p>公元 2186 年，三艘星舰离开熟悉的星系，驶向无人抵达的边界。一段来自过去的信号，让这次寻找新家园的旅程，变成了对人类自身的追问。</p><p>在回声星图留下你的回答，再到零号环寻找造门的人。你可以滚动浏览，也可以通过场景索引切换。点亮顶部的声波图标，听听星门另一边的声音。</p><button class="primary" id="story-go">继续航行</button></dialog>
+<script src="app.js?v=13"></script><script src="motion.js?v=13"></script>
 <script src="echo.js?v=12"></script>
 <script src="fleet.js?v=9"></script>
 <script src="gate.js?v=12"></script>
 <script src="passage.js?v=12"></script>
 <script src="hologram.js?v=12"></script>
+<script src="ruins.js?v=13"></script><script src="sound.js?v=13"></script>
 </body></html>
