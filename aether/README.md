@@ -2,11 +2,11 @@
 
 以太远征队从轨道之门启航，驶向静默航域和黎明边境。跟随三艘星舰，找出每隔十七秒出现的信号，决定要把哪一秒留给过去。再去恒星背面，寻找那些造门的人。
 
-[开始远征](https://luckyjacky-cyber.github.io/AI-page/aether/?v=13#explore) · [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=13#fleet) · [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=13#echo) · [失落文明](https://luckyjacky-cyber.github.io/AI-page/aether/?v=13#ruins)
+[开始远征](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#explore) · [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#fleet) · [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#echo) · [失落文明](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#ruins)
 
 ## 运行
 
-无需构建。通过 GitHub Pages 或本地静态文件服务器打开本目录，即可体验完整声音和舰体轮廓扫描。直接双击 `index.html` 也能浏览故事，但部分浏览器会限制本地音频读取和图片轮廓提取，线框会切换为手绘结构线。无法加载在线字体时自动使用系统字体。
+无需构建。通过 GitHub Pages 或本地静态文件服务器打开本目录，即可使用三维观舰、环境音和轮廓扫描。直接双击 `index.html` 也能浏览故事，但浏览器可能限制本地模型、声音和轮廓读取。无法加载在线字体时自动使用系统字体。
 
 ## 航行与操作
 
@@ -23,7 +23,20 @@
 
 ## 星舰图鉴
 
-选择远汐号、守望号或游隼号。点击「启动跃迁」触发加速动画，点击「查看舰体细节」切换三处特写，阅读船员的故事。把鼠标移到星舰上查看标注。点击舰体或「全息档案」打开扫描界面，选中定位点阅读对应系统的记录。可切换「线框模式」和「尺寸对比」。三舰全长依次为 860 米、420 米和 138 米，按同一比例展示。
+直达三维档案　[远汐号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14&view=tide#fleet) · [守望号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14&view=sentinel#fleet) · [游隼号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14&view=swift#fleet)
+
+选择远汐号、守望号或游隼号。点击「启动跃迁」触发加速动画，点击「查看舰体细节」切换三处特写，阅读船员的故事。把鼠标移到星舰上查看标注。
+
+点击舰体或「全息档案」，默认进入「360° 观舰」。三艘舰都有独立模型。原画中不可见的舰底、背面和推进器内部按设定补全。
+
+- 拖动鼠标旋转，滚轮缩放，按住右键拖动平移，双击复位。触屏用单指旋转，双指缩放或平移，双击复位。
+- 「舰艏」「舰尾」「俯视」「舰底」可切换观察方向。选择部件名称，镜头会自动靠近，普通视图下会显示相关记录。
+- 右上角的光照按钮可在「冷侧光」与「船坞光」之间切换。冷侧光下能看见亮边掠过弧翼，船坞光适合读清背光面的检修盖和舷窗。
+- 用右上角的展开按钮专心看舰体。按 Esc 先收起展开视图，再按一次关闭档案。选中画面后也可用方向键旋转，Shift 加方向键平移，加减键缩放，Home 复位。
+- 点「自动旋转」环绕观察，远汐号的生态环会独立转动。手动拖动或缩放会停止自动旋转。暂停动态时仍能手动操作。
+- 「全息扫描」和「线框模式」沿用原画，点选定位点可阅读系统记录。「尺寸对比」按同一标尺展示 860 米、420 米和 138 米三种舰长。
+
+网页按需加载模型。支持 WebGL 2 时使用实时灯光和金属反射，无法开启三维加速时使用相同模型和简化光照。
 
 ## 回声星图 · 第十七秒
 
@@ -40,6 +53,7 @@
 - `index.html`、`style.css`、`app.js` 和 `motion.*` 负责页面结构、导航、章节和动效。
 - `hero.png`、`silence.png` 和 `beyond.png` 是航行背景。`gate.*` 和 `passage.*` 负责光效、星门信标和穿越镜头。
 - `ark.png`、`sentinel.png`、`swift.png` 是三艘星舰的外观素材。`fleet.*` 和 `hologram.*` 负责舰体布光、跃迁、特写与全息档案。
+- `observatory.js` 和 `orbit.css` 管理观舰操作与画面。`tide.glb`、`sentinel.glb`、`swift.glb` 是网页模型。`fleet-engine.js` 包含 Three.js 和网格解码器，授权声明见 `fleet-licenses.txt`。
 - `echo.*`、`return.css` 和 `shore.png` 负责星图、潮汐湾和回信。
 - `ruins.js`、`ruins.css` 和 `ruins.webp` 负责遗迹场景、扫描、三环谜题和碑文后记。
 - `sound.js` 和 `sound.css` 负责声音控制。七段配乐保存在独立的 MP3 文件中，八个音效片段收录在 `signals.mp3` 中。

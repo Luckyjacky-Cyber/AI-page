@@ -1,0 +1,223 @@
+/* Flight archive / interactive inspection */
+.orbit-badge{font:500 10px 'Space Grotesk',sans-serif;letter-spacing:.04em;color:#b3edff;border-left:1px solid #9ac7dc4f;padding-left:8px}
+#observatory{position:relative;width:100%;min-width:0;isolation:isolate;--glint:#a6e8ff;--hue:90,162,202}
+#observatory[data-code="1"]{--glint:#ffc69e;--hue:209,129,73}
+#observatory[data-code="2"]{--glint:#d3c2ff;--hue:152,122,213}
+#hologram[data-lens="orbit"] .holo-field{display:block;min-height:0;background:#030910}
+#hologram[data-lens="orbit"] .holo-field::before,#hologram[data-lens="orbit"] .holo-field::after{bottom:70px;z-index:1;opacity:.63}
+.orbit-stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 51% 45%,rgba(var(--hue),.133),transparent 68%),linear-gradient(180deg,#06111a,#040a10 77%,#07111a)}
+.orbit-stage::before,.orbit-stage::after{content:'';position:absolute;inset:0;pointer-events:none}
+.orbit-stage::before{
+  background-image:radial-gradient(1px 1px at 33% 27%,#eefcffb0,transparent),radial-gradient(1px 1px at 12% 3%,#80c8ff99,transparent),
+  radial-gradient(1.4px 1.4px at 48% 11%,#bfd4da95,transparent),radial-gradient(.84px .84px at 90% 61%,#d1eaffba,transparent),radial-gradient(1.7px 1.7px at 4% 67%,#f1f1ff91,transparent);
+  background-size:83px 79px,101px 173px,237px 139px,79px 139px,337px 219px;
+  mask-image:linear-gradient(transparent,#fff 20% 80%,transparent);opacity:.77}
+.orbit-stage::after{
+  background:linear-gradient(#7bb9de0a 1px,transparent 1px),linear-gradient(90deg,#7bb9de0a 1px,transparent 1px);
+  background-size:52px 52px;background-position:center;z-index:-1;mask-image:linear-gradient(to right,transparent,black 20% 80%,transparent)
+}
+#orbit-zone{position:relative;height:clamp(280px,min(50dvh,42vw),533px);touch-action:none;cursor:grab;outline-offset:-6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+#orbit-zone:active,#orbit-zone.drag{cursor:grabbing}
+#orbit-zone.pan{cursor:move}
+#orbit-zone:focus-visible{outline:1px solid #b5edff88}
+#starship,#orbit-poster{width:100%;height:100%;inset:0;position:absolute;display:block;pointer-events:none}
+#orbit-poster{object-fit:contain;opacity:.42;filter:grayscale(.55) blur(1px);mix-blend-mode:screen;padding:32px 8%}
+.orbit-cross{position:absolute;left:50%;top:50%;width:min(42%,41dvh);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #c4ebff0e;border-radius:50%;pointer-events:none;z-index:-1}
+.orbit-cross::before,.orbit-cross::after{content:'';border-radius:50%;position:absolute;inset:-5px;border:1px dashed #d4f3ff10}
+.orbit-cross::after{inset:18%;border:1px solid #aabada0a}
+.orbit-gauge,.orbit-bearing{position:absolute;top:22px;display:flex;align-items:center;gap:10px;z-index:2;pointer-events:none;letter-spacing:.145em;font:500 11px 'Space Grotesk',monospace;color:#8caab8;text-shadow:0 1px 3px #000,0 2px 7px #000}
+.orbit-gauge{left:3.3%}.orbit-bearing{right:3.3%;font-variant-numeric:tabular-nums}
+.orbit-bearing i{font-style:normal;color:#617b89}
+.orbit-gauge i{display:block;width:5px;height:5px;background:var(--glint);box-shadow:0 0 9px var(--glint);transform:rotate(45deg)}
+#orbit-id{color:var(--glint)}
+.gauge-bar{height:1px;width:28px;background:var(--rule)}
+.orbit-loading{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;gap:14px;align-items:center;justify-content:center;flex-direction:column;background:#040e18db;backdrop-filter:blur(8px);border:1px solid var(--rule);padding:16px clamp(12px,3vw,32px);font-size:13px;color:#deeff2;letter-spacing:.05em;max-width:90%;width:max-content;text-align:center}
+#try-orbit{background:none;color:var(--glint);border:none;border-bottom:1px solid var(--rule);padding:5px 2px}
+.orbit-rail,.orbit-views,.orbit-zoom,.orbit-guide,#orbit-parts,#orbit-play{display:flex;align-items:center}
+.orbit-rail{position:relative;justify-content:space-between;gap:10px;min-height:54px;padding:0 3.25% 16px}
+.orbit-views{position:absolute;left:50%;transform:translateX(-50%);gap:3px}
+.orbit-rail button,#orbit-parts button{background:transparent;color:#a9c4d0;border:1px solid transparent;border-radius:2px;line-height:1.5;font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:7px 13px;min-height:36px;transition:background .18s,border-color .18s,color .18s}
+.orbit-rail button:hover,#orbit-parts button:hover{color:#eefaff;border-color:#a6d4f42b;background:#88bbdb0c}
+.orbit-rail button[aria-pressed="true"],#orbit-parts button[aria-pressed="true"]{color:var(--glint);background:rgba(var(--hue),.103);border-color:rgba(var(--hue),.4)}
+.orbit-rail button:disabled,#orbit-parts button:disabled{opacity:.48;cursor:default}
+.orbit-rail button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#orbit-play{gap:8px;border-color:#a5cee538;padding:7px 11px}
+#orbit-play[aria-pressed=false] .hold,#orbit-play[aria-pressed=true] .go{display:none}
+.orbit-zoom{gap:2px;color:#a9c4d0;font:12px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.orbit-zoom button{display:grid;place-items:center;width:35px;height:35px;font-size:19px;line-height:1;padding:0}
+#orbit-mag{display:inline-block;text-align:center;min-width:42px}
+#orbit-reset{margin-left:6px;border:1px solid #a5cee538}
+.orbit-guide{background:#08131eeb;justify-content:space-between;border-top:1px solid var(--rule);padding:8px 4%;gap:12px}
+#orbit-guide{font-size:12px;line-height:1.6;letter-spacing:.04em;color:#93aebd}
+#orbit-parts{gap:2px}
+#orbit-parts button{padding:7px 11px}
+#hologram[data-lens=orbit] .holo-facts{padding-block:17px}
+#hologram[data-lens=orbit] #holo-index{color:#98b5c3}
+@media(max-width:1040px){
+ #holo-modes button{font-size:13px;padding:8px 10px}
+ .orbit-rail button,#orbit-parts button{padding-inline:9px}
+}
+@media(max-width:850px){
+ #show-holo{padding-inline:12px}
+ #orbit-parts button{font-size:12px;padding-inline:7px}
+ .orbit-rail button{padding-inline:7px;font-size:12px}
+ .orbit-rail .orbit-zoom button{font-size:18px;width:31px}
+ #holo-list button,#holo-modes button{padding-inline:8px;font-size:12px}
+ #holo-modes button{padding-block:8px}
+ #orbit-guide{font-size:11px}
+ .orbit-guide{padding-inline:3%;gap:6px}
+ #orbit-mag{min-width:33px}
+}
+@media(max-width:720px){
+ #orbit-guide{letter-spacing:0}
+ #orbit-parts button{padding-inline:5px}
+}
+@media(max-width:670px){
+ #holo-list button,#holo-modes button{font-size:12px;padding:9px 0;letter-spacing:.02em}
+ #holo-list button{font-size:14px}
+ #orbit-zone{height:clamp(213px,min(68vw,33.5dvh),300px)}
+ .orbit-gauge,.orbit-bearing{top:14px;letter-spacing:.07em;font-size:10px;gap:7px}
+ .orbit-gauge{left:5%}.orbit-bearing{right:5%}
+ #orbit-play span,#orbit-mag{display:none}
+ .orbit-rail{padding:0 4% 11px;gap:4px;min-height:42px}
+ .orbit-views{position:static;transform:none;gap:0;flex:1;justify-content:center}
+ .orbit-rail button{font-size:12px;letter-spacing:0;min-height:34px}
+ .orbit-views button{flex:1;padding:8px 3px;max-width:62px}
+ #orbit-play{width:34px;height:34px;padding:6px;justify-content:center}
+ #orbit-reset{margin-left:1px}
+ .orbit-zoom{gap:0}
+ .orbit-guide{flex-direction:column;align-items:stretch;padding:7px 4% 8px;gap:5px}
+ #orbit-guide{text-align:center}
+ #orbit-parts{justify-content:space-between}
+ #orbit-parts button{font-size:12px;flex:1;min-height:34px;padding:6px 2px}
+ #hologram[data-lens="orbit"] .holo-field::before,#hologram[data-lens="orbit"] .holo-field::after{bottom:82px}
+ #hologram[data-lens="orbit"] .holo-facts{padding:14px 5% 18px}
+ #hologram[data-lens="orbit"] #holo-copy{font-size:13px;min-height:0;line-height:1.78}
+}
+@media(max-width:400px){
+ .orbit-badge{font-size:9px;padding-left:5px}
+ #show-holo{padding-inline:8px;gap:5px}
+ #orbit-parts button{font-size:11px}
+ .orbit-rail .orbit-zoom button{width:27px}
+ #orbit-play{width:30px;padding:5px}
+ #holo-modes button{font-size:11px}
+ #holo-list{margin-bottom:5px}
+ .orbit-guide{padding-inline:2.5%}
+}
+@media(max-width:360px){
+ .orbit-badge{display:none}
+ #orbit-parts button{padding-inline:0;letter-spacing:0}
+ .orbit-rail{padding-inline:2%}
+}
+@media(min-width:671px) and (max-height:795px){
+ #orbit-zone{height:clamp(230px,calc(93dvh - 347px),416px)}
+ #hologram[data-lens=orbit] .holo-facts{padding-block:13px}
+ .orbit-rail{min-height:42px;padding-bottom:12px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #hologram[data-lens=orbit] .holo-heading .chapter{display:none}
+ #hologram[data-lens=orbit] .holo-heading{padding:7px 3% 1px}
+ #hologram[data-lens=orbit] .holo-heading .close{height:32px;width:32px}
+ #hologram[data-lens=orbit] #holo-title{font-size:18px}
+ #hologram[data-lens=orbit] .holo-tools{display:flex;flex-direction:row;align-items:center;gap:5px;padding:0 3% 4px}
+ #hologram[data-lens=orbit] .holo-tools button{font-size:11px;padding:6px 8px}
+ #hologram[data-lens=orbit] #holo-list,#hologram[data-lens=orbit] #holo-modes{width:auto;margin:0}
+ #orbit-zone{height:clamp(190px,calc(96dvh - 146px),350px)}
+ .orbit-guide{flex-flow:row wrap;justify-content:center}
+ .orbit-rail{padding-bottom:6px}
+}
+@media(max-height:355px) and (max-width:550px){
+ #hologram[data-lens=orbit] .holo-tools{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.orbit-rail button,#orbit-parts button{transition:none}}
+/* Expanded deck keeps the close and reset controls inside the dialog. */
+.holo-buttons{display:flex;align-items:center;gap:9px}
+#orbit-expand{display:none;place-items:center;width:42px;height:42px;line-height:1;border-radius:50%;background:transparent;color:#bbd3dd;border:1px solid #9fbacc47}
+#orbit-expand:hover{color:white;background:#1f313d}
+#orbit-expand svg{width:19px;height:19px}
+#hologram[data-lens=orbit] #orbit-expand{display:grid}
+#orbit-expand[aria-pressed=false] .restore,#orbit-expand[aria-pressed=true] .enlarge{display:none}
+#hologram[open].wide[data-lens=orbit]{
+ display:flex;flex-flow:column;width:100vw;max-width:none;height:100dvh;max-height:100dvh;
+ border:none;border-radius:0;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+}
+#hologram.wide .holo-heading{padding:0 3.2%;min-height:64px;border-bottom:1px solid var(--rule);flex:none}
+#hologram.wide .chapter,#hologram.wide #holo-modes,#hologram.wide .holo-facts{display:none}
+#hologram.wide #holo-title{font-size:18px;letter-spacing:.1em}
+#hologram.wide .holo-tools{position:absolute;left:50%;top:env(safe-area-inset-top,0);height:64px;transform:translateX(-50%);width:auto;justify-content:center;border:0;padding:0;z-index:3}
+#hologram.wide #holo-list{gap:clamp(10px,3vw,50px);margin-bottom:0;width:auto}
+#hologram.wide #holo-list button{font-size:15px;padding:17px 7px}
+#hologram.wide .holo-field,#hologram.wide #observatory,#hologram.wide .orbit-stage{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
+#hologram.wide .holo-field{align-items:stretch}
+#hologram.wide #orbit-zone{height:auto;flex:1;min-height:0}
+#hologram.wide .orbit-guide,#hologram.wide .orbit-rail{flex-shrink:0}
+#hologram.wide .orbit-guide{padding-inline:3.3%}
+#hologram.wide .orbit-cross{width:min(52%,56dvh)}
+.orbit-gauge,.orbit-bearing{background:radial-gradient(ellipse farthest-side,#06101c99,transparent);box-shadow:0 0 16px 7px #050e190d}
+#hologram[data-lens=orbit] #holo-copy{text-wrap:pretty}
+@media(max-width:670px),(max-height:600px){
+ #hologram[data-lens=orbit] .holo-heading .chapter{display:none}
+ #hologram[data-lens=orbit] .holo-heading{gap:6px;padding-block:10px 4px}
+ #hologram[data-lens=orbit] .holo-buttons{gap:6px}
+ #hologram[data-lens=orbit] .holo-buttons button{width:36px;height:36px}
+ #hologram[data-lens=orbit] .holo-heading h2{font-size:18px}
+ #hologram[data-lens=orbit].wide .holo-heading{padding:0 3%;min-height:48px;justify-content:flex-end}
+ #hologram.wide .holo-heading>div:first-child{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+ #hologram[data-lens=orbit].wide .holo-tools{left:4%;transform:none;height:48px;max-width:calc(94% - 85px);padding:0}
+ #hologram[data-lens=orbit].wide #holo-list{gap:clamp(5px,2.3vw,16px)}
+ #hologram[data-lens=orbit].wide #holo-list button{padding:13px 4px;font-size:14px;letter-spacing:.05em}
+}
+@media(max-width:670px) and (max-height:735px){
+ #hologram[data-lens=orbit] .holo-tools{padding-bottom:7px}
+ #hologram[data-lens=orbit] #holo-list button{padding-block:5px}
+ #hologram[data-lens=orbit] .holo-facts{padding-block:9px 12px}
+ #hologram[data-lens=orbit] .holo-facts>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ #hologram[data-lens=orbit] #holo-index{order:2;font-size:10px}
+ #hologram[data-lens=orbit] #holo-system{margin:0;font-size:16px}
+ #hologram[data-lens=orbit] #holo-copy{margin-top:5px;line-height:1.62}
+ #hologram[data-lens=orbit] .orbit-guide{padding-block:4px}
+ #hologram[data-lens=orbit] #orbit-zone{height:clamp(160px,calc(94dvh - 384px),238px)}
+}
+@media(orientation:landscape) and (max-height:575px){
+ #hologram[data-lens=orbit].wide .orbit-guide{padding-block:3px;gap:4px}
+ #hologram[data-lens=orbit].wide #orbit-guide{display:none}
+ #hologram[data-lens=orbit].wide #orbit-parts{width:100%;justify-content:center;gap:2vw}
+ #hologram[data-lens=orbit].wide #orbit-parts button{padding-block:4px;min-height:32px}
+ #hologram[data-lens=orbit].wide .holo-field::before,#hologram[data-lens=orbit].wide .holo-field::after{bottom:49px}
+ #hologram[data-lens=orbit] .holo-heading{padding-block:3px}
+}
+@media(orientation:landscape) and (max-height:430px) and (max-width:670px){
+ #hologram[data-lens=orbit]:not(.wide) .holo-tools{display:flex;flex-flow:row;justify-content:space-between}
+ #hologram[data-lens=orbit]:not(.wide) #holo-modes button,#hologram[data-lens=orbit]:not(.wide) #holo-list button{padding-inline:4px}
+ #hologram[data-lens=orbit]:not(.wide) #holo-list{margin:0}
+}
+@media(max-width:370px){.orbit-gauge .gauge-bar{width:12px}.orbit-gauge,.orbit-bearing{letter-spacing:.035em}}
+@media(max-width:460px) and (max-height:430px){#hologram[data-lens=orbit]:not(.wide) .holo-tools{flex-direction:column}}
+#orbit-light{display:none;place-items:center;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 13px;color:#a8c6d5;background:#0b172355;font-size:13px;white-space:nowrap;letter-spacing:.035em;border:1px solid #90b7c53d;border-radius:2px;margin-right:6px}
+#orbit-light svg{width:18px;height:18px}
+#hologram[data-lens=orbit] #orbit-light{display:flex}
+#orbit-light:hover,#orbit-light[aria-pressed=true]{color:#c2edff;border-color:#a8cfe170;background:#88bbdb14}
+#observatory.side-lit .orbit-stage{background:radial-gradient(ellipse at 64% 19%,#163657a6,transparent 68%),linear-gradient(160deg,#020711,#08111b 68%,#050a10)}
+@media(max-width:850px){
+ #orbit-light{font-size:12px;padding-inline:10px;margin:0}
+}
+@media(max-width:670px),(max-height:600px){
+ #hologram[data-lens=orbit] #orbit-light{width:auto;height:34px;padding-inline:8px;gap:4px}
+ #hologram[data-lens=orbit] #orbit-light svg{width:16px;height:16px}
+ #hologram[data-lens=orbit].wide .holo-tools{max-width:calc(94% - 126px)}
+}
+@media(max-width:585px),(max-height:430px){
+ #hologram[data-lens=orbit] #orbit-light{border-radius:50%;width:36px;height:36px;padding:4px}
+ #hologram[data-lens=orbit] #orbit-light span{display:none}
+}
+@media(max-width:370px){
+ #hologram[data-lens=orbit] .holo-heading h2{font-size:16px}
+ #hologram[data-lens=orbit].wide #holo-list{gap:4px}
+ #hologram[data-lens=orbit].wide #holo-list button{font-size:12px;padding-inline:3px}
+}
+@media(max-width:335px){
+ #hologram[data-lens=orbit] .holo-buttons{gap:3px}
+ #hologram[data-lens=orbit] .holo-buttons button,#hologram[data-lens=orbit] #orbit-light{width:32px;height:32px}
+}
+
+

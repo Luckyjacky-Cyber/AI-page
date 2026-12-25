@@ -132,7 +132,7 @@
     if(!dialog.open)return;
     parts.replaceChildren();
     stations[selected].forEach((item,j)=>label(parts,item,j,false));
-    focusPart(focused);
+    if(mode!=='orbit')focusPart(focused);
   });
   function label(parent,stat,j,isPreview){
     const [name,x,y]=stat;
@@ -180,23 +180,32 @@
     selected=i;
     focused=0;
     if(mode==='scale')mode='scan';
+    canvas.hidden=true;++serial;
     hull.src=hulls[i].querySelector('img').src;
     hull.alt=fleet[i].name+' · 舰体结构';
     structure(i);
     parts.replaceChildren();
     stations[i].forEach((item,j)=>label(parts,item,j,false));
-    wire(i);
     setMode(mode);
   }
   function setMode(next){
     mode=next;
     dialog.dataset.lens=mode;
-    const compare=mode==='scale';
+    const compare=mode==='scale', orbital=mode==='orbit';
     for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.lens===mode));
     [...$('#holo-list').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(!compare&&i===selected)));
     plot.hidden=!compare;
-    figure.hidden=compare;
-    if(!compare){focusPart(focused);return;}
+    figure.hidden=compare||orbital;
+    $('#observatory').hidden=!orbital;
+    if(orbital){
+      window.aetherOrbit.enter(selected,stations[selected].map(row=>row[0]),i=>focusPart(i));
+      return;
+    }
+    window.aetherOrbit.leave();
+    if(!compare){
+      if(mode==='wire'||mode==='scan')wire(selected);
+      focusPart(focused);return;
+    }
     $('#holo-index').textContent='AE—01　/　AE—07　/　AE—12';
     $('#holo-system').textContent='同一把标尺';
     $('#holo-copy').textContent='两艘守望号首尾相接，离远汐号的舰尾还差 20 米。在这段距离里，游隼号的飞行员就要完成最后一次对接修正。';
@@ -241,14 +250,14 @@
     hulls[i].append(preview);
   });
   modes.forEach(button=>button.onclick=()=>setMode(button.dataset.lens));
-  function open(){
+  function open(shipIndex){
     if(dialog.open||document.body.classList.contains('immersive'))return;
-    mode='scan';
+    mode='orbit';
     dialog.showModal();
-    browse(entry());
+    browse(Number.isInteger(shipIndex)?shipIndex:entry());
     dialog.scrollTop=0;
   }
-  launcher.onclick=open;
+  launcher.onclick=()=>open();
   $('.vessel').addEventListener('click',open);
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{
@@ -258,9 +267,20 @@
   });
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
+    window.aetherOrbit.leave();
     serial++;
     if(selected!==entry() && mode!=='scale')$('#ship-tab-'+selected).click();
     launcher.focus({preventScroll:true});
   });
+  const requested=['tide','sentinel','swift'].indexOf(new URLSearchParams(location.search).get('view'));
+  if(requested!==-1&&location.hash==='#fleet'){
+    const initial=()=>{
+      if(location.hash!=='#fleet'||$('dialog[open]'))return;
+      if(entry()!==requested)$('#ship-tab-'+requested).click();
+      open(requested);
+    };
+    if(document.readyState==='complete')initial();
+    else window.addEventListener('load',initial,{once:true});
+  }
 })();
 
