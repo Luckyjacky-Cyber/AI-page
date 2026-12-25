@@ -24,13 +24,13 @@
   // [heading, elevation,magnification, focus X,Y,Z] in ship-local axes.
   const registry=[
     {file:'tide',primary:[-38,28],depth:23,
-      tour:[[-33,18,2.95,-18,3.3,0],[-56,16,1.69,7.2,0,0],[-16,-16,3.3,1,0,0],[118,17,2.96,43,0,0]],
+      tour:[[-33,18,2.95,-18,3.3,0],[-56,16,1.69,7.2,0,0],[-16,-16,3.3,1,0,0],[118,15,3.22,45.25,0,0]],
       hull:[[-50,-.6,.05,.05],[-29,0,4,2.6],[-16,1,4,4.4],[-15.6,8.9,.1,.12],[-9,0,3,2.7],[5,0,11.1,11.1],[9,0,11.1,11.1],[30,0,4.3,4.1],[49,0,4.13,3.84]]},
     {file:'sentinel',primary:[-42,22],depth:25,
-      tour:[[-34,15,2.36,9,8,0],[112,9,1.97,43,2,0],[29,-23,2.57,15,-4,0],[-53,21,1.97,-32,0,0]],
+      tour:[[-34,15,2.36,9,8,0],[112,10,2.04,45,2.2,0],[29,-23,2.57,15,-4,0],[-53,21,1.97,-32,0,0]],
       hull:[[-50,0,7,2.1],[-32,0,9.57,3.9],[-16,0,11.3,4.7],[-4,0,12.1,6.5],[7,2.6,12.6,8.2],[11.4,15.7,1,.2],[22,0,12.4,6.7],[39,1,11,7],[49.99,2.4,10.2,3.6]]},
     {file:'swift',primary:[-34,39],depth:60,
-      tour:[[-29,29,3.02,-24,1.6,0],[-18,46,1.96,20,1,18],[22,58,3.2,.1,1.8,0],[112,16,2.68,42,1,0]],
+      tour:[[-29,29,3.02,-24,1.6,0],[-18,46,1.96,20,1,18],[22,58,3.2,.1,1.8,0],[112,16,2.76,41.8,1,0]],
       hull:[[-50,-.4,.1,.1],[-28,0,3.5,1.9],[-15,0,5.2,2.8],[-2,0,20.5,2.7],[12,1,27.9,3],[21,1,29.3,3.7],[31,1,28.6,2.9],[43,1,23,3],[50,1.45,15.7,.2]]}
   ];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -82,11 +82,14 @@
     const dist=Math.max(width*1.135,height*1.21);
     // A local inspection is framed against the selected detail rather than the entire vessel.
     const base=Math.max(ship().depth>40?56:42,57*h/w);
-    const pixelLimit=Math.sqrt(2750000/Math.max(1,w*h));
+    const pixelLimit=Math.sqrt(3250000/Math.max(1,w*h));
+    // Resolve very fine seams and emitter lips more densely when the camera stops.
+    const detail=!automatic&&!tween&&!pointers.size;
+    const density=detail?Math.max(1.74,window.devicePixelRatio||1):(window.devicePixelRatio||1);
     const f=(dist*(1-camera.focus)+base*camera.focus)/camera.zoom;
     const cx=(rx+lx)*.5*(1-camera.focus),cy=(ry+ly)*.5*(1-camera.focus)-1.17*(1-camera.focus);
     const center=camera.anchor.map((value,i)=>value+right[i]*(cx-camera.offset[0])+up[i]*(cy-camera.offset[1]));
-    return {cam,center,up,frame:f,w,h,runtime,sideLit,ratio:Math.min(pixelLimit,window.devicePixelRatio||1,compact.matches?2.1:1.75)};
+    return {cam,center,up,frame:f,w,h,runtime,sideLit,ratio:Math.min(pixelLimit,density,compact.matches?2.15:1.9)};
   }
   function preset(a,b,z=1,x=0,y=0,q=0){
     return {yaw:a,pitch:b,zoom:z,anchor:[x,y,q],offset:[0,0],focus:(x||y||q)?1:0};
@@ -184,7 +187,7 @@
   }
   async function bufferFor(file){
     if(!available.has(file)){
-      const p=fetch(file+'.glb?v=14').then(response=>{
+      const p=fetch(file+'.glb?v=15').then(response=>{
         if(!response.ok)throw Error('GLB download');
         return response.arrayBuffer();
       }).catch(err=>{available.delete(file);throw err;});
@@ -200,7 +203,7 @@
     poster.hidden=false;
     message('正在载入'+fleet[head].name+'…');
     try{
-      const [mod,data]=await Promise.all([import('./fleet-engine.js?v=14'),bufferFor(file)]);
+      const [mod,data]=await Promise.all([import('./fleet-engine.js?v=15'),bufferFor(file)]);
       if(!entered||order!==seq)return;
       if(!viewer)viewer=mod.createRenderer(canvas);
       if(viewer.lost?.())throw Error('CONTEXT_LOST');
@@ -220,7 +223,7 @@
         error.message==='NO_GL'?'浏览器未开启三维加速，仍可查看全息扫描与线框。':'舰体未能载入，请重试或切换到全息扫描。',true);
     }
   }
-  function enter(index,names,callback){
+  function enter(index,names,callback,initialPart=-1){
     if(entered&&index===head&&ready){navigate(home());return;}
     if(entered&&index!==head&&frame){cancelAnimationFrame(frame);frame=0;}
     if(entered&&index!==head){for(const id of pointers.keys())if(stage.hasPointerCapture(id))stage.releasePointerCapture(id);}
@@ -239,6 +242,11 @@
       b.title='聚焦'+name;b.onclick=()=>navigate(preset(...ship().tour[i]),'',i);
       parts.appendChild(b);
     });
+    if(Number.isInteger(initialPart)&&ship().tour[initialPart]){
+      targetPart=initialPart;
+      camera=preset(...ship().tour[initialPart]);
+      focusStory(initialPart);
+    }
     openMesh();
   }
   function leave(){
@@ -310,7 +318,7 @@
     const p=pointers.get(e.pointerId);
     if(!p)return;
     pointers.delete(e.pointerId);lastPinch=null;
-    if(!pointers.size){stage.classList.remove('drag','pan');caps();}
+    if(!pointers.size){stage.classList.remove('drag','pan');caps();schedule();}
     if(e.type==='pointerup'&&!p.moved&&!p.pan&&pointers.size===0){
       const now=performance.now();
       if(tap&&now-tap.time<380&&Math.hypot(p.x-tap.x,p.y-tap.y)<25){

@@ -2,7 +2,7 @@
 
 以太远征队从轨道之门启航，驶向静默航域和黎明边境。跟随三艘星舰，找出每隔十七秒出现的信号，决定要把哪一秒留给过去。再去恒星背面，寻找那些造门的人。
 
-[开始远征](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#explore) · [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#fleet) · [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#echo) · [失落文明](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14#ruins)
+[开始远征](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15#explore) · [星舰图鉴](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15#fleet) · [回声星图](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15#echo) · [失落文明](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15#ruins)
 
 ## 运行
 
@@ -23,7 +23,9 @@
 
 ## 星舰图鉴
 
-直达三维档案　[远汐号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14&view=tide#fleet) · [守望号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14&view=sentinel#fleet) · [游隼号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=14&view=swift#fleet)
+直达三维档案　[远汐号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15&view=tide#fleet) · [守望号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15&view=sentinel#fleet) · [游隼号](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15&view=swift#fleet)
+
+直达推进器特写　[远汐号 · 双列引擎](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15&view=tide&part=drive#fleet) · [守望号 · 三联推进](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15&view=sentinel&part=drive#fleet) · [游隼号 · 双联推进](https://luckyjacky-cyber.github.io/AI-page/aether/?v=15&view=swift&part=drive#fleet)
 
 选择远汐号、守望号或游隼号。点击「启动跃迁」触发加速动画，点击「查看舰体细节」切换三处特写，阅读船员的故事。把鼠标移到星舰上查看标注。
 

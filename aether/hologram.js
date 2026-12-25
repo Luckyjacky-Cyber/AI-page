@@ -176,7 +176,7 @@
     $('#holo-system').textContent=title;
     $('#holo-copy').textContent=text;
   }
-  function browse(i){
+  function browse(i,driveFirst=false){
     selected=i;
     focused=0;
     if(mode==='scale')mode='scan';
@@ -186,9 +186,9 @@
     structure(i);
     parts.replaceChildren();
     stations[i].forEach((item,j)=>label(parts,item,j,false));
-    setMode(mode);
+    setMode(mode,driveFirst);
   }
-  function setMode(next){
+  function setMode(next,driveFirst=false){
     mode=next;
     dialog.dataset.lens=mode;
     const compare=mode==='scale', orbital=mode==='orbit';
@@ -198,7 +198,7 @@
     figure.hidden=compare||orbital;
     $('#observatory').hidden=!orbital;
     if(orbital){
-      window.aetherOrbit.enter(selected,stations[selected].map(row=>row[0]),i=>focusPart(i));
+      window.aetherOrbit.enter(selected,stations[selected].map(row=>row[0]),i=>focusPart(i),driveFirst?[3,1,3][selected]:-1);
       return;
     }
     window.aetherOrbit.leave();
@@ -250,11 +250,11 @@
     hulls[i].append(preview);
   });
   modes.forEach(button=>button.onclick=()=>setMode(button.dataset.lens));
-  function open(shipIndex){
+  function open(shipIndex,driveFirst=false){
     if(dialog.open||document.body.classList.contains('immersive'))return;
     mode='orbit';
     dialog.showModal();
-    browse(Number.isInteger(shipIndex)?shipIndex:entry());
+    browse(Number.isInteger(shipIndex)?shipIndex:entry(),driveFirst===true);
     dialog.scrollTop=0;
   }
   launcher.onclick=()=>open();
@@ -277,7 +277,7 @@
     const initial=()=>{
       if(location.hash!=='#fleet'||$('dialog[open]'))return;
       if(entry()!==requested)$('#ship-tab-'+requested).click();
-      open(requested);
+      open(requested,new URLSearchParams(location.search).get('part')==='drive');
     };
     if(document.readyState==='complete')initial();
     else window.addEventListener('load',initial,{once:true});
